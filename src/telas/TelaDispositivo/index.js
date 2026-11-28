@@ -122,7 +122,7 @@ export default function TelaDispositivo() {
                 >
                   <Ionicons name="pulse-outline" size={20} color="#8B6DFF" />
                   <Text style={styles.sensorDataButtonText}>
-                    Ver Dados do Sensor (BPM / SpO2)
+                    Ver Leitura 
                   </Text>
                 </TouchableOpacity>
               )}

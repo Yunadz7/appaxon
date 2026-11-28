@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   View,
   Text,
+  ScrollView,
   TouchableOpacity,
   StyleSheet,
   Alert,
@@ -13,10 +14,6 @@ import {
 
 import { Picker } from '@react-native-picker/picker';
 import { Calendar } from 'react-native-calendars';
-
-// ========================================
-// URL DA API
-// ========================================
 
 const API_URL = 'http://localhost/axon_api';
 
@@ -97,10 +94,7 @@ export default function TelaConsulta({ navigation }) {
 
     } catch (error) {
 
-      console.error(
-        'Erro ao carregar médicos:',
-        error
-      );
+      console.error('Erro ao carregar médicos:', error);
 
       setMedicos([]);
 
@@ -140,9 +134,7 @@ export default function TelaConsulta({ navigation }) {
 
     try {
 
-      // ========================================
       // PEGA O USUÁRIO LOGADO
-      // ========================================
 
       const usuarioSalvo =
         await AsyncStorage.getItem('usuario');
@@ -162,9 +154,7 @@ export default function TelaConsulta({ navigation }) {
 
       console.log('Usuário logado:', usuario);
 
-      // ========================================
       // PEGA O ID DO USUÁRIO
-      // ========================================
 
       const id_usuario = usuario.id_usuario;
 
@@ -179,9 +169,7 @@ export default function TelaConsulta({ navigation }) {
         return;
       }
 
-      // ========================================
       // ENVIA PARA O PHP
-      // ========================================
 
       const response = await fetch(
         `${API_URL}/consulta.php`,
@@ -195,11 +183,8 @@ export default function TelaConsulta({ navigation }) {
           body: JSON.stringify({
 
             id_usuario: id_usuario,
-
             id_medico: medicoSelecionado,
-
             data_consulta: dataSelecionada,
-
             horario: horaSelecionada,
 
           }),
@@ -207,22 +192,14 @@ export default function TelaConsulta({ navigation }) {
       );
 
       if (!response.ok) {
-
-        throw new Error(
-          'Erro HTTP: ' + response.status
-        );
+        throw new Error('Erro HTTP: ' + response.status);
       }
 
       const resData = await response.json();
 
-      console.log(
-        'Resposta do agendamento:',
-        resData
-      );
+      console.log('Resposta do agendamento:', resData);
 
-      // ========================================
       // SUCESSO
-      // ========================================
 
       if (resData.status === 'success') {
 
@@ -243,10 +220,7 @@ export default function TelaConsulta({ navigation }) {
 
     } catch (error) {
 
-      console.error(
-        'Erro ao agendar consulta:',
-        error
-      );
+      console.error('Erro ao agendar consulta:', error);
 
       Alert.alert(
         'Erro de Conexão',
@@ -265,15 +239,17 @@ export default function TelaConsulta({ navigation }) {
 
   return (
 
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.conteudo}
+      showsVerticalScrollIndicator={false}
+    >
 
-      {/* ==================================
-          BOTÃO VOLTAR
-      ================================== */}
+      {/* BOTÃO VOLTAR */}
 
       <TouchableOpacity
         style={styles.botaoVoltar}
-        onPress={() => navigation.navigate('Tela1')}
+        onPress={() => navigation.goBack()}
       >
 
         <Text style={styles.textoVoltar}>
@@ -282,286 +258,266 @@ export default function TelaConsulta({ navigation }) {
 
       </TouchableOpacity>
 
-      {/* ==================================
-          TÍTULO
-      ================================== */}
+      {/* CABEÇALHO */}
 
-      <Text style={styles.titulo}>
-        Agendar Consulta
-      </Text>
+      <View style={styles.cabecalho}>
 
-      {/* ==================================
-          ESPECIALIDADE
-      ================================== */}
+        <Text style={styles.iconeCabecalho}>
+          ✦
+        </Text>
 
-      <View style={styles.pickerBox}>
+        <Text style={styles.titulo}>
+          Agendar Consulta
+        </Text>
 
-        <Picker
-          selectedValue={especialidade}
-          onValueChange={handleEspecialidadeChange}
-          style={styles.picker}
-          dropdownIconColor="#7b81b1"
-        >
-
-          <Picker.Item
-            label="Escolha especialidade"
-            value=""
-          />
-
-          <Picker.Item
-            label="Psicologia"
-            value="Psicologia"
-          />
-
-          <Picker.Item
-            label="Psiquiatria"
-            value="Psiquiatria"
-          />
-
-          <Picker.Item
-            label="Terapeuta"
-            value="Terapeuta"
-          />
-
-        </Picker>
+        <Text style={styles.subtitulo}>
+          Encontre um profissional e escolha o melhor horário para você.
+        </Text>
 
       </View>
 
-      {/* ==================================
-          MÉDICO
-      ================================== */}
+      <View style={styles.formulario}>
 
-      {especialidade !== '' && (
+        <Text style={styles.etapa}>
+          01  ·  PROFISSIONAL
+        </Text>
+
+        <Text style={styles.rotulo}>
+          Especialidade
+        </Text>
+
+        {/* ESPECIALIDADE */}
 
         <View style={styles.pickerBox}>
 
-          {loadingMedicos ? (
+          <Picker
+            selectedValue={especialidade}
+            onValueChange={handleEspecialidadeChange}
+            style={styles.picker}
+            dropdownIconColor="#9BC6B8"
+          >
 
-            <ActivityIndicator
-              style={{
-                paddingVertical: 15,
-              }}
-              color="#7b81b1"
+            <Picker.Item
+              label="Escolha especialidade"
+              value=""
             />
 
-          ) : (
+            <Picker.Item
+              label="Psicologia"
+              value="Psicologia"
+            />
 
-            <Picker
-              selectedValue={medicoSelecionado}
-              onValueChange={setMedicoSelecionado}
-              style={styles.picker}
-              dropdownIconColor="#7b81b1"
-            >
+            <Picker.Item
+              label="Psiquiatria"
+              value="Psiquiatria"
+            />
 
-              <Picker.Item
-                label="Escolha o médico"
-                value=""
-              />
+            <Picker.Item
+              label="Terapeuta"
+              value="Terapeuta"
+            />
 
-              {medicos.map((medico) => (
-
-                <Picker.Item
-                  key={String(medico.id_medico)}
-                  label={medico.nome}
-                  value={String(medico.id_medico)}
-                />
-
-              ))}
-
-            </Picker>
-
-          )}
+          </Picker>
 
         </View>
 
-      )}
+        {/* MÉDICO */}
 
-      {/* ==================================
-          DATA
-      ================================== */}
+        {especialidade !== '' && (
+          <>
 
-      <TouchableOpacity
-        style={styles.input}
-        onPress={() => setShowCalendar(true)}
-      >
+            <Text style={styles.rotulo}>
+              Profissional
+            </Text>
 
-        <Text style={styles.texto}>
+            <View style={styles.pickerBox}>
 
-          📅 {dataSelecionada || 'Selecionar data'}
+              {loadingMedicos ? (
 
+                <ActivityIndicator
+                  style={{ paddingVertical: 15 }}
+                  color="#9BC6B8"
+                />
+
+              ) : (
+
+                <Picker
+                  selectedValue={medicoSelecionado}
+                  onValueChange={setMedicoSelecionado}
+                  style={styles.picker}
+                  dropdownIconColor="#9BC6B8"
+                >
+
+                  <Picker.Item
+                    label="Escolha o médico"
+                    value=""
+                  />
+
+                  {medicos.map((medico) => (
+
+                    <Picker.Item
+                      key={String(medico.id_medico)}
+                      label={medico.nome}
+                      value={String(medico.id_medico)}
+                    />
+
+                  ))}
+
+                </Picker>
+
+              )}
+
+            </View>
+
+          </>
+        )}
+
+        <Text style={styles.etapa}>
+          02  ·  DATA E HORÁRIO
         </Text>
 
-      </TouchableOpacity>
+        <Text style={styles.rotulo}>
+          Data da consulta
+        </Text>
 
-      {/* ==================================
-          CALENDÁRIO
-      ================================== */}
+        {/* DATA */}
 
-      <Modal
-        visible={showCalendar}
-        transparent
-        animationType="fade"
+        <TouchableOpacity
+          style={styles.input}
+          onPress={() => setShowCalendar(true)}
+        >
 
-        onRequestClose={() =>
-          setShowCalendar(false)
-        }
-      >
+          <Text style={styles.texto}>
+            📅 {dataSelecionada || 'Selecionar data'}
+          </Text>
 
-        <View style={styles.modalBg}>
+        </TouchableOpacity>
 
-          <View style={styles.calendarCard}>
+        {/* CALENDÁRIO */}
 
-            <Calendar
+        <Modal
+          visible={showCalendar}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setShowCalendar(false)}
+        >
 
-              onDayPress={(day) => {
+          <View style={styles.modalBg}>
 
-                setDataSelecionada(
-                  day.dateString
-                );
+            <View style={styles.calendarCard}>
 
-                setShowCalendar(false);
-              }}
+              <Calendar
 
-              markedDates={
-                dataSelecionada
-                  ? {
-                      [dataSelecionada]: {
-                        selected: true,
-                        selectedColor: '#7b81b1',
-                      },
-                    }
-                  : {}
-              }
+                onDayPress={(day) => {
 
-              theme={{
+                  setDataSelecionada(day.dateString);
 
-                todayTextColor:
-                  '#7b81b1',
+                  setShowCalendar(false);
 
-                selectedDayBackgroundColor:
-                  '#7b81b1',
+                }}
 
-                arrowColor:
-                  '#7b81b1',
+                markedDates={
+                  dataSelecionada
+                    ? {
+                        [dataSelecionada]: {
+                          selected: true,
+                          selectedColor: '#9BC6B8',
+                        },
+                      }
+                    : {}
+                }
 
-              }}
+                theme={{
 
-            />
+                  todayTextColor: '#9BC6B8',
+
+                  selectedDayBackgroundColor: '#9BC6B8',
+
+                  arrowColor: '#9BC6B8',
+
+                }}
+
+              />
+
+            </View>
+
+            <TouchableOpacity
+              style={styles.botaoFechar}
+              onPress={() => setShowCalendar(false)}
+            >
+
+              <Text style={styles.textoFechar}>
+                Fechar
+              </Text>
+
+            </TouchableOpacity>
 
           </View>
 
-          <TouchableOpacity
-            style={styles.botaoFechar}
-            onPress={() =>
-              setShowCalendar(false)
-            }
+        </Modal>
+
+        {/* HORÁRIO */}
+
+        <Text style={styles.rotulo}>
+          Horário disponível
+        </Text>
+
+        <View style={styles.pickerBox}>
+
+          <Picker
+            selectedValue={horaSelecionada}
+            onValueChange={setHoraSelecionada}
+            style={styles.picker}
+            dropdownIconColor="#9BC6B8"
           >
 
-            <Text style={styles.textoFechar}>
-              Fechar
-            </Text>
+            <Picker.Item label="Escolha horário" value="" />
 
-          </TouchableOpacity>
+            <Picker.Item label="08:00" value="08:00" />
+            <Picker.Item label="09:00" value="09:00" />
+            <Picker.Item label="10:00" value="10:00" />
+            <Picker.Item label="11:00" value="11:00" />
+            <Picker.Item label="14:00" value="14:00" />
+            <Picker.Item label="15:00" value="15:00" />
+            <Picker.Item label="16:00" value="16:00" />
+            <Picker.Item label="17:00" value="17:00" />
+
+          </Picker>
 
         </View>
 
-      </Modal>
+        {/* CONFIRMAR */}
 
-      {/* ==================================
-          HORÁRIO
-      ================================== */}
-
-      <View style={styles.pickerBox}>
-
-        <Picker
-          selectedValue={horaSelecionada}
-          onValueChange={setHoraSelecionada}
-          style={styles.picker}
-          dropdownIconColor="#7b81b1"
+        <TouchableOpacity
+          style={[
+            styles.botao,
+            carregando && styles.botaoDesabilitado,
+          ]}
+          onPress={marcarConsulta}
+          disabled={carregando}
         >
 
-          <Picker.Item
-            label="Escolha horário"
-            value=""
-          />
+          {carregando ? (
 
-          <Picker.Item
-            label="08:00"
-            value="08:00"
-          />
+            <ActivityIndicator color="#FFFFFF" />
 
-          <Picker.Item
-            label="09:00"
-            value="09:00"
-          />
+          ) : (
 
-          <Picker.Item
-            label="10:00"
-            value="10:00"
-          />
+            <Text style={styles.textoBotao}>
+              Confirmar Consulta
+            </Text>
 
-          <Picker.Item
-            label="11:00"
-            value="11:00"
-          />
+          )}
 
-          <Picker.Item
-            label="14:00"
-            value="14:00"
-          />
-
-          <Picker.Item
-            label="15:00"
-            value="15:00"
-          />
-
-          <Picker.Item
-            label="16:00"
-            value="16:00"
-          />
-
-          <Picker.Item
-            label="17:00"
-            value="17:00"
-          />
-
-        </Picker>
+        </TouchableOpacity>
 
       </View>
 
-      {/* ==================================
-          CONFIRMAR
-      ================================== */}
+      <Text style={styles.rodape}>
+        AXON · Cuidar de você também é prioridade.
+      </Text>
 
-      <TouchableOpacity
-
-        style={[
-          styles.botao,
-          carregando &&
-            styles.botaoDesabilitado,
-        ]}
-
-        onPress={marcarConsulta}
-
-        disabled={carregando}
-
-      >
-
-        {carregando ? (
-
-          <ActivityIndicator color="#fff" />
-
-        ) : (
-
-          <Text style={styles.textoBotao}>
-            Confirmar Consulta
-          </Text>
-
-        )}
-
-      </TouchableOpacity>
-
-    </View>
+    </ScrollView>
   );
 }
 
@@ -573,106 +529,170 @@ const styles = StyleSheet.create({
 
   container: {
     flex: 1,
-    paddingTop: 60,
-    paddingHorizontal: 20,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#F2F8F5',
   },
 
-  // ========================================
-  // BOTÃO VOLTAR
-  // ========================================
+  conteudo: {
+    flexGrow: 1,
+    paddingTop: 52,
+    paddingBottom: 35,
+    paddingHorizontal: 22,
+  },
+
+  cabecalho: {
+    backgroundColor: '#9BC6B8',
+    borderRadius: 24,
+    padding: 24,
+    marginBottom: 22,
+    shadowColor: '#9BC6B8',
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.18,
+    shadowRadius: 10,
+    elevation: 5,
+  },
+
+  iconeCabecalho: {
+    color: '#FFFFFF',
+    fontSize: 25,
+    marginBottom: 8,
+  },
 
   botaoVoltar: {
     alignSelf: 'flex-start',
-    marginBottom: 15,
+    marginBottom: 17,
+    paddingVertical: 8,
+    paddingHorizontal: 13,
+    borderRadius: 12,
+    backgroundColor: '#9BC6B8',
   },
 
   textoVoltar: {
-    fontSize: 16,
-    color: '#7b81b1',
-    fontWeight: 'bold',
+    fontSize: 14,
+    color: '#29483E',
+    fontWeight: '700',
   },
 
   titulo: {
-    fontSize: 24,
-    textAlign: 'center',
-    marginBottom: 20,
-    fontWeight: '500',
-    color: '#4f5b8a',
+    fontSize: 27,
+    textAlign: 'left',
+    marginBottom: 8,
+    fontWeight: '800',
+    color: '#29483E',
+  },
+
+  subtitulo: {
+    fontSize: 14,
+    lineHeight: 21,
+    color: '#29483E',
+  },
+
+  formulario: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 22,
+    padding: 19,
+    borderWidth: 1,
+    borderColor: '#D9EAE3',
+    shadowColor: '#9BC6B8',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.07,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+
+  etapa: {
+    color: '#9BC6B8',
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1,
+    marginTop: 7,
+    marginBottom: 13,
+  },
+
+  rotulo: {
+    color: '#405B52',
+    fontSize: 14,
+    fontWeight: '700',
+    marginTop: 13,
+    marginBottom: 7,
   },
 
   input: {
     borderWidth: 1,
-    borderColor: '#7b81b1',
-    borderRadius: 10,
-    paddingVertical: 12,
-    paddingHorizontal: 10,
-    marginTop: 15,
-    fontSize: 16,
-    color: '#969CC6',
-    width: 320,
-    backgroundColor: '#fff',
+    borderColor: '#C8DED5',
+    borderRadius: 13,
+    paddingVertical: 15,
+    paddingHorizontal: 14,
+    marginTop: 3,
+    width: '100%',
+    backgroundColor: '#F8FBF9',
     alignSelf: 'center',
   },
 
   texto: {
-    fontSize: 16,
-    color: '#969CC6',
+    fontSize: 15,
+    color: '#52796B',
+    fontWeight: '600',
   },
 
   pickerBox: {
     borderWidth: 1,
-    borderColor: '#7b81b1',
-    borderRadius: 10,
-    marginTop: 15,
-    width: 320,
+    borderColor: '#C8DED5',
+    borderRadius: 13,
+    marginTop: 3,
+    width: '100%',
     alignSelf: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: '#F8FBF9',
     overflow: 'hidden',
   },
 
   picker: {
-    height: 50,
-    color: '#4f5b8a',
-    backgroundColor: '#fff',
+    height: 53,
+    color: '#405B52',
+    backgroundColor: '#F8FBF9',
   },
 
   modalBg: {
     flex: 1,
     justifyContent: 'center',
     padding: 20,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: 'rgba(34, 59, 50, 0.50)',
   },
 
   calendarCard: {
-    backgroundColor: '#fff',
-    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
     overflow: 'hidden',
+    padding: 7,
   },
 
   botaoFechar: {
-    marginTop: 20,
-    backgroundColor: '#7b81b1',
-    padding: 12,
-    borderRadius: 10,
+    marginTop: 15,
+    backgroundColor: '#9BC6B8',
+    padding: 14,
+    borderRadius: 13,
     alignItems: 'center',
   },
 
   textoFechar: {
-    color: '#fff',
-    fontWeight: 'bold',
+    color: '#29483E',
+    fontWeight: '700',
   },
 
   botao: {
-    marginTop: 25,
+    marginTop: 22,
     backgroundColor: '#9BC6B8',
-    padding: 15,
-    borderRadius: 30,
+    padding: 16,
+    borderRadius: 15,
     alignItems: 'center',
     justifyContent: 'center',
-    width: 200,
-    height: 50,
+    width: '100%',
+    minHeight: 54,
     alignSelf: 'center',
+    shadowColor: '#9BC6B8', 
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 7,
+    elevation: 3,
   },
 
   botaoDesabilitado: {
@@ -680,8 +700,16 @@ const styles = StyleSheet.create({
   },
 
   textoBotao: {
-    color: '#fff',
-    fontWeight: 'bold',
+    color: '#29483E',
+    fontWeight: '800',
+    fontSize: 16,
+  },
+
+  rodape: {
+    textAlign: 'center',
+    color: '#789187',
+    fontSize: 12,
+    marginTop: 18,
   },
 
 });

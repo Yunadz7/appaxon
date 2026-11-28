@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -313,7 +312,7 @@ export default function TelaAtividades({ navigation }) {
         </TouchableOpacity>
 
         <Text style={styles.titulo}>
-          🔥 Metas & Micro-Hábitos
+          Metas & Micro-Hábitos
         </Text>
 
         <Text style={styles.subtituloInicial}>
@@ -579,27 +578,27 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     paddingVertical: 9,
     paddingHorizontal: 13,
-    backgroundColor: '#ECEFF1',
+    backgroundColor: '#E5F0F7',
     borderRadius: 10,
     marginBottom: 18,
   },
 
   textoVoltar: {
-    color: '#37474F',
+    color: '#35566D',
     fontSize: 14,
     fontWeight: '600',
   },
 
   titulo: {
     fontSize: 26,
-    color: '#2C3E50',
+    color: '#35566D',
     fontWeight: 'bold',
     marginBottom: 8,
   },
 
   subtituloInicial: {
     fontSize: 14,
-    color: '#626F70',
+    color: '#617D91',
     lineHeight: 21,
     marginBottom: 18,
   },
@@ -610,7 +609,7 @@ const styles = StyleSheet.create({
     padding: 17,
     marginBottom: 17,
     borderWidth: 1,
-    borderColor: '#E8ECE9',
+    borderColor: '#D7E6EF',
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -619,7 +618,7 @@ const styles = StyleSheet.create({
   },
 
   cardProgresso: {
-    backgroundColor: '#DCEFD8',
+    backgroundColor: '#9EC6DC',
     width: '100%',
     alignSelf: 'center',
     borderRadius: 20,
@@ -630,7 +629,7 @@ const styles = StyleSheet.create({
 
   textoProgresso: {
     fontSize: 16,
-    color: '#4D4D4D',
+    color: '#35566D',
     fontWeight: '500',
   },
 
@@ -638,7 +637,7 @@ const styles = StyleSheet.create({
     fontSize: 30,
     marginTop: 8,
     fontWeight: '700',
-    color: '#538A68',
+    color: '#35566D',
   },
 
   barraFundo: {
@@ -651,19 +650,19 @@ const styles = StyleSheet.create({
 
   barra: {
     height: 13,
-    backgroundColor: '#6D9C7B',
+    backgroundColor: '#638EAA',
     borderRadius: 20,
   },
 
   porcentagem: {
     marginTop: 10,
-    color: '#4D6354',
+    color: '#35566D',
     fontSize: 14,
   },
 
   cardDesafio: {
-    backgroundColor: '#FFF8E1',
-    borderColor: '#FFE082',
+    backgroundColor: '#EAF3F8',
+    borderColor: '#9EC6DC',
     borderWidth: 1,
     borderRadius: 18,
     padding: 17,
@@ -674,8 +673,8 @@ const styles = StyleSheet.create({
   badgeDesafio: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: '#F57F17',
-    backgroundColor: '#FFF0A8',
+    color: '#35566D',
+    backgroundColor: '#D2E5F0',
     paddingVertical: 5,
     paddingHorizontal: 9,
     borderRadius: 7,
@@ -687,19 +686,19 @@ const styles = StyleSheet.create({
   tituloCard: {
     fontSize: 17,
     fontWeight: 'bold',
-    color: '#2C3E50',
+    color: '#35566D',
     marginBottom: 7,
   },
 
   descricaoCard: {
     fontSize: 13,
-    color: '#555555',
+    color: '#526D80',
     marginBottom: 13,
     lineHeight: 19,
   },
 
   botaoDesafio: {
-    backgroundColor: '#FFB300',
+    backgroundColor: '#9EC6DC',
     paddingVertical: 13,
     paddingHorizontal: 10,
     borderRadius: 11,
@@ -708,11 +707,11 @@ const styles = StyleSheet.create({
   },
 
   botaoConcluido: {
-    backgroundColor: '#4CAF50',
+    backgroundColor: '#638EAA',
   },
 
   textoBotaoDesafio: {
-    color: '#FFFFFF',
+    color: '#27465C',
     fontWeight: 'bold',
     fontSize: 14,
   },
@@ -720,17 +719,17 @@ const styles = StyleSheet.create({
   itemMicro: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F5F7F6',
+    backgroundColor: '#F0F6FA',
     padding: 12,
     borderRadius: 12,
     marginBottom: 9,
     borderWidth: 1,
-    borderColor: '#E0E6E2',
+    borderColor: '#D7E6EF',
   },
 
   itemMicroAtivo: {
-    backgroundColor: '#E8F5E9',
-    borderColor: '#81C784',
+    backgroundColor: '#DCEBF4',
+    borderColor: '#9EC6DC',
   },
 
   iconeMicro: {
@@ -745,16 +744,16 @@ const styles = StyleSheet.create({
   tituloMicro: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#333333',
+    color: '#35566D',
   },
 
   textoMicroAtivo: {
-    color: '#2E7D32',
+    color: '#27465C',
   },
 
   descricaoMicro: {
     fontSize: 12,
-    color: '#666666',
+    color: '#617D91',
     marginTop: 3,
     lineHeight: 17,
   },
@@ -762,17 +761,17 @@ const styles = StyleSheet.create({
   statusMicro: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: '#00796B',
+    color: '#527E9A',
     marginLeft: 6,
   },
 
   cardPeriodo: {
-    backgroundColor: '#E0F2F1',
+    backgroundColor: '#EAF3F8',
     borderRadius: 18,
     padding: 17,
     marginBottom: 18,
     borderWidth: 1,
-    borderColor: '#B2DFDB',
+    borderColor: '#9EC6DC',
   },
 
   gridPeriodo: {
@@ -789,22 +788,22 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#B2DFDB',
+    borderColor: '#9EC6DC',
   },
 
   abaPeriodoAtiva: {
-    backgroundColor: '#00796B',
-    borderColor: '#00796B',
+    backgroundColor: '#9EC6DC',
+    borderColor: '#9EC6DC',
   },
 
   textoAba: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#00796B',
+    color: '#35566D',
   },
 
   textoAbaAtiva: {
-    color: '#FFFFFF',
+    color: '#27465C',
   },
 
   conteudoPeriodo: {
@@ -816,27 +815,27 @@ const styles = StyleSheet.create({
   tituloPeriodo: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: '#004D40',
+    color: '#35566D',
     marginBottom: 5,
   },
 
   descricaoPeriodo: {
     fontSize: 12,
-    color: '#555555',
+    color: '#526D80',
     marginBottom: 12,
     lineHeight: 18,
   },
 
   dicaPeriodo: {
     fontSize: 13,
-    color: '#333333',
+    color: '#35566D',
     marginBottom: 9,
     lineHeight: 19,
   },
 
   subtitulo: {
     fontSize: 21,
-    color: '#2C3E50',
+    color: '#35566D',
     marginTop: 6,
     marginBottom: 8,
     fontWeight: 'bold',
@@ -844,25 +843,25 @@ const styles = StyleSheet.create({
 
   textoAuxiliar: {
     fontSize: 13,
-    color: '#626F70',
+    color: '#617D91',
     lineHeight: 19,
     marginBottom: 14,
   },
 
   cardAtividade: {
-    backgroundColor: '#E5E8F5',
+    backgroundColor: '#EAF3F8',
     width: '100%',
     alignSelf: 'center',
     borderRadius: 15,
     padding: 16,
     marginBottom: 11,
     borderWidth: 1,
-    borderColor: '#D7DCEF',
+    borderColor: '#D2E5F0',
   },
 
   cardAtividadeConcluida: {
-    backgroundColor: '#DCEFD8',
-    borderColor: '#A5D6A7',
+    backgroundColor: '#DCEBF4',
+    borderColor: '#9EC6DC',
   },
 
   linhaAtividade: {
@@ -877,14 +876,14 @@ const styles = StyleSheet.create({
 
   nomeAtividade: {
     fontSize: 16,
-    color: '#444444',
+    color: '#35566D',
     fontWeight: '600',
   },
 
   statusAtividade: {
     marginTop: 7,
     fontSize: 13,
-    color: '#666666',
+    color: '#617D91',
   },
 
   marcador: {
@@ -895,16 +894,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#B0BEC5',
+    borderColor: '#9EC6DC',
   },
 
   marcadorConcluido: {
-    backgroundColor: '#4CAF50',
-    borderColor: '#4CAF50',
+    backgroundColor: '#638EAA',
+    borderColor: '#638EAA',
   },
 
   textoMarcador: {
-    color: '#FFFFFF',
+    color: '#35566D',
     fontSize: 20,
     fontWeight: 'bold',
   },
@@ -917,11 +916,11 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginTop: 12,
     marginBottom: 10,
-    backgroundColor: '#6D9C7B',
+    backgroundColor: '#9EC6DC',
   },
 
   textoBotao: {
-    color: '#FFFFFF',
+    color: '#27465C',
     fontSize: 16,
     fontWeight: 'bold',
   },
@@ -933,11 +932,11 @@ const styles = StyleSheet.create({
     width: '100%',
     alignSelf: 'center',
     marginBottom: 10,
-    backgroundColor: '#ECEFF1',
+    backgroundColor: '#E5F0F7',
   },
 
   textoBotaoVoltarFinal: {
-    color: '#37474F',
+    color: '#35566D',
     fontSize: 15,
     fontWeight: '600',
   },

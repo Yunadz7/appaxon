@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import {
   View,
@@ -13,456 +14,772 @@ import {
 export default function TelaApoio({ navigation }) {
   const [modalContatoVisivel, setModalContatoVisivel] = useState(false);
 
-  // Função para realizar chamadas telefónicas diretas
   const fazerLigacao = (numero) => {
     Linking.openURL(`tel:${numero}`);
   };
 
-  // Função para abrir links de chat
   const abrirLink = (url) => {
     Linking.openURL(url);
   };
 
   return (
-    <ScrollView
-      style={styles.scrollArea}
-      contentContainerStyle={styles.scrollConteudo}
-      showsVerticalScrollIndicator={true}
-      bounces={true}
-      nestedScrollEnabled={true}
-      keyboardShouldPersistTaps="handled"
-    >
-      {/* BOTÃO VOLTAR */}
-      <TouchableOpacity
-        style={styles.botaoVoltar}
-        onPress={() => navigation.navigate('TelaNovidades')}
-        activeOpacity={0.7}
+    <View style={styles.container}>
+      <ScrollView
+        style={styles.scrollArea}
+        contentContainerStyle={styles.scrollConteudo}
+        showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.textoBotaoVoltar}>← Voltar para Informativos</Text>
-      </TouchableOpacity>
 
-      {/* CABEÇALHO */}
-      <Text style={styles.titulo}>🆘 Canais de Apoio</Text>
-      <Text style={styles.subtitulo}>
-        Você não está sozinho. Se precisar de ajuda ou conversa imediata, utilize os canais gratuitos abaixo.
-      </Text>
+        {/* VOLTAR */}
+        <TouchableOpacity
+          style={styles.botaoVoltar}
+          onPress={() => navigation.navigate('TelaNovidades')}
+          activeOpacity={0.7}
+        >
+          <Text style={styles.textoBotaoVoltar}>
+            ← Voltar para Informativos
+          </Text>
+        </TouchableOpacity>
 
-      {/* CARD DE DESTAQUE: CVV 188 */}
-      <View style={styles.cardCvv}>
-        <View style={styles.headerCvv}>
-          <Text style={styles.tituloCvv}>💛 CVV - Centro de Valorização da Vida</Text>
-          <Text style={styles.subtituloCvv}>Atendimento gratuito, anônimo e 24 horas por dia.</Text>
+        {/* CABEÇALHO */}
+        <View style={styles.cabecalho}>
+          <Text style={styles.etiqueta}>AXON • APOIO</Text>
+
+          <Text style={styles.titulo}>
+            🆘 Canais de Apoio
+          </Text>
+
+          <Text style={styles.subtitulo}>
+            Você não precisa enfrentar momentos difíceis sozinho. Conheça os canais de acolhimento e atendimento disponíveis.
+          </Text>
         </View>
 
-        <Text style={styles.descricaoCvv}>
-          Apoio emocional e prevenção do suicídio para todas as pessoas que precisam conversar sob total sigilo.
-        </Text>
+        {/* CVV */}
+        <View style={styles.cardCvv}>
+          <View style={styles.topoCvv}>
+            <View style={styles.iconeCvv}>
+              <Text style={styles.emojiCvv}>💛</Text>
+            </View>
 
-        <View style={styles.botoesCvvGrid}>
+            <View style={styles.infoCvv}>
+              <Text style={styles.tituloCvv}>
+                CVV
+              </Text>
+              <Text style={styles.subtituloCvv}>
+                Centro de Valorização da Vida
+              </Text>
+            </View>
+          </View>
+
+          <View style={styles.seloCvv}>
+            <Text style={styles.textoSeloCvv}>
+              Atendimento gratuito e sigiloso
+            </Text>
+          </View>
+
+          <Text style={styles.descricaoCvv}>
+            Apoio emocional para pessoas que precisam conversar. O atendimento telefônico pelo número 188 funciona 24 horas.
+          </Text>
+
+          <View style={styles.botoesCvv}>
+            <TouchableOpacity
+              style={styles.botaoLigarCvv}
+              onPress={() => fazerLigacao('188')}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.textoBotaoLigar}>
+                📞 Ligar 188
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.botaoChatCvv}
+              onPress={() => abrirLink('https://www.cvv.org.br/chat/')}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.textoBotaoChat}>
+                💬 Abrir Chat
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* EMERGÊNCIAS */}
+        <View style={styles.card}>
+          <View style={styles.cabecalhoCard}>
+            <View style={[styles.iconeContainer, { backgroundColor: '#FCE8E8' }]}>
+              <Text style={styles.iconeCard}>🚨</Text>
+            </View>
+
+            <View style={styles.infoCard}>
+              <Text style={styles.cardTitulo}>
+                Emergências de Saúde
+              </Text>
+              <Text style={styles.cardSubtitulo}>
+                Atendimento de emergência
+              </Text>
+            </View>
+          </View>
+
+          <Text style={styles.cardDescricao}>
+            Em situações de emergência médica, procure atendimento imediatamente.
+          </Text>
+
           <TouchableOpacity
-            style={styles.botaoLigarCvv}
-            onPress={() => fazerLigacao('188')}
-            activeOpacity={0.8}
+            style={styles.itemEmergencia}
+            onPress={() => fazerLigacao('192')}
+            activeOpacity={0.7}
           >
-            <Text style={styles.textoBotaoLigar}>📞 Ligar 188</Text>
+            <View style={styles.infoEmergencia}>
+              <Text style={styles.nomeEmergencia}>
+                SAMU
+              </Text>
+              <Text style={styles.descEmergencia}>
+                Serviço de Atendimento Móvel de Urgência
+              </Text>
+              <Text style={styles.numeroEmergencia}>
+                Ligue 192
+              </Text>
+            </View>
+
+            <Text style={styles.iconeAcao}>📞</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.botaoChatCvv}
-            onPress={() => abrirLink('https://www.cvv.org.br/chat/')}
-            activeOpacity={0.8}
+            style={styles.itemEmergencia}
+            onPress={() => fazerLigacao('193')}
+            activeOpacity={0.7}
           >
-            <Text style={styles.textoBotaoChat}>💬 Abrir Chat</Text>
+            <View style={styles.infoEmergencia}>
+              <Text style={styles.nomeEmergencia}>
+                Corpo de Bombeiros
+              </Text>
+              <Text style={styles.descEmergencia}>
+                Atendimento de emergência
+              </Text>
+              <Text style={styles.numeroEmergencia}>
+                Ligue 193
+              </Text>
+            </View>
+
+            <Text style={styles.iconeAcao}>📞</Text>
           </TouchableOpacity>
         </View>
-      </View>
 
-      {/* SEÇÃO 1: EMERGÊNCIAS MÉDICAS */}
-      <View style={[styles.card, { backgroundColor: '#FFEBEE' }]}>
-        <Text style={styles.cardTitulo}>🚨 Emergências de Saúde (24h)</Text>
-        <Text style={styles.cardDescricao}>
-          Para crises graves, falta de ar física persistente ou episódios de dor intensa no peito:
-        </Text>
+        {/* APOIO DIGITAL */}
+        <View style={styles.card}>
+          <View style={styles.cabecalhoCard}>
+            <View style={[styles.iconeContainer, { backgroundColor: '#E3EFFB' }]}>
+              <Text style={styles.iconeCard}>💬</Text>
+            </View>
 
-        <TouchableOpacity
-          style={styles.itemEmergencia}
-          onPress={() => fazerLigacao('192')}
-          activeOpacity={0.7}
-        >
-          <View>
-            <Text style={styles.nomeEmergencia}>SAMU - Serviço de Atendimento Móvel</Text>
-            <Text style={styles.numeroEmergencia}>Ligue 192</Text>
+            <View style={styles.infoCard}>
+              <Text style={styles.cardTitulo}>
+                Apoio Digital
+              </Text>
+              <Text style={styles.cardSubtitulo}>
+                Converse e encontre acolhimento
+              </Text>
+            </View>
           </View>
-          <Text style={styles.iconeAcao}>📞</Text>
-        </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.itemEmergencia}
-          onPress={() => fazerLigacao('193')}
-          activeOpacity={0.7}
-        >
-          <View>
-            <Text style={styles.nomeEmergencia}>Corpo de Bombeiros</Text>
-            <Text style={styles.numeroEmergencia}>Ligue 193</Text>
+          <Text style={styles.cardDescricao}>
+            Conheça plataformas que oferecem escuta e apoio emocional.
+          </Text>
+
+          <TouchableOpacity
+            style={styles.itemPlataforma}
+            onPress={() => abrirLink('https://www.podefalar.org.br/')}
+            activeOpacity={0.8}
+          >
+            <View style={styles.infoPlataforma}>
+              <Text style={styles.nomePlataforma}>
+                🌐 Pode Falar (UNICEF)
+              </Text>
+              <Text style={styles.descPlataforma}>
+                Canal de ajuda e acolhimento voltado a adolescentes e jovens.
+              </Text>
+              <Text style={styles.linkPlataforma}>
+                Acessar plataforma →
+              </Text>
+            </View>
+          </TouchableOpacity>
+        </View>
+
+        {/* SUS */}
+        <View style={styles.card}>
+          <View style={styles.cabecalhoCard}>
+            <View style={[styles.iconeContainer, { backgroundColor: '#E3F1EB' }]}>
+              <Text style={styles.iconeCard}>🏥</Text>
+            </View>
+
+            <View style={styles.infoCard}>
+              <Text style={styles.cardTitulo}>
+                Atendimento pelo SUS
+              </Text>
+              <Text style={styles.cardSubtitulo}>
+                Acolhimento presencial
+              </Text>
+            </View>
           </View>
-          <Text style={styles.iconeAcao}>📞</Text>
-        </TouchableOpacity>
-      </View>
 
-      {/* SEÇÃO 2: APOIO JOVEM E ONLINE */}
-      <View style={[styles.card, { backgroundColor: '#E3F2FD' }]}>
-        <Text style={styles.cardTitulo}>💬 Plataformas de Apoio Digital</Text>
-        <Text style={styles.cardDescricao}>
-          Canais de escuta ativa e acolhimento focados no bem-estar emocional:
-        </Text>
+          <Text style={styles.cardDescricao}>
+            O Sistema Único de Saúde oferece atendimento em saúde mental por meio de diferentes unidades.
+          </Text>
 
-        <TouchableOpacity
-          style={styles.itemPlataforma}
-          onPress={() => abrirLink('https://www.podefalar.org.br/')}
-          activeOpacity={0.7}
-        >
-          <Text style={styles.nomePlataforma}>🌐 Pode Falar (UNICEF)</Text>
-          <Text style={styles.descPlataforma}>Canal de ajuda anônimo para adolescentes e jovens via WhatsApp e Web.</Text>
-        </TouchableOpacity>
-      </View>
+          <View style={styles.infoSus}>
+            <Text style={styles.nomeSus}>
+              CAPS
+            </Text>
+            <Text style={styles.descSus}>
+              Centros de Atenção Psicossocial: oferecem atendimento especializado em saúde mental.
+            </Text>
+          </View>
 
-      {/* SEÇÃO 3: CAPS E ATENDIMENTO PÚBLICO */}
-      <View style={[styles.card, { backgroundColor: '#E8F5E9' }]}>
-        <Text style={styles.cardTitulo}>🏛️ Acolhimento Presencial (SUS)</Text>
-        <Text style={styles.cardDescricao}>
-          O SUS oferece atendimento psicológico e psiquiátrico gratuito através dos **CAPS** (Centros de Atenção Psicossocial) e **UBS** (Unidades Básicas de Saúde).
-        </Text>
-        <Text style={styles.bullet}>
-          • **Como funciona?** Você pode ir diretamente ao CAPS da sua cidade sem necessidade de encaminhamento prévio para passar por acolhimento.
-        </Text>
-      </View>
+          <View style={styles.infoSus}>
+            <Text style={styles.nomeSus}>
+              UBS
+            </Text>
+            <Text style={styles.descSus}>
+              Unidades Básicas de Saúde: são uma porta de entrada para buscar orientação e atendimento.
+            </Text>
+          </View>
+        </View>
 
-      {/* SEÇÃO 4: REDE DE APOIO PESSOAL */}
-      <View style={[styles.card, { backgroundColor: '#FFF3E0' }]}>
-        <Text style={styles.cardTitulo}>👥 Sua Rede de Confiança</Text>
-        <Text style={styles.cardDescricao}>
-          Mantenha por perto o número de um amigo, familiar ou terapeuta que saiba como te acolher em momentos difíceis.
-        </Text>
-        <TouchableOpacity
-          style={styles.botaoRedePessoal}
-          onPress={() => setModalContatoVisivel(true)}
-          activeOpacity={0.7}
-        >
-          <Text style={styles.textoBotaoRede}>💡 Dicas para conversar com alguém querido</Text>
-        </TouchableOpacity>
-      </View>
+        {/* REDE DE APOIO */}
+        <View style={styles.card}>
+          <View style={styles.cabecalhoCard}>
+            <View style={[styles.iconeContainer, { backgroundColor: '#FFF0DF' }]}>
+              <Text style={styles.iconeCard}>👥</Text>
+            </View>
 
-      {/* ESPAÇAMENTO FINAL */}
-      <View style={styles.espacoFinal} />
+            <View style={styles.infoCard}>
+              <Text style={styles.cardTitulo}>
+                Rede de Confiança
+              </Text>
+              <Text style={styles.cardSubtitulo}>
+                Pessoas que podem ajudar
+              </Text>
+            </View>
+          </View>
 
-      {/* MODAL ORIENTAÇÃO PESSOAL */}
+          <Text style={styles.cardDescricao}>
+            Conversar com alguém de confiança pode ser um primeiro passo para receber apoio.
+          </Text>
+
+          <TouchableOpacity
+            style={styles.botaoRedePessoal}
+            onPress={() => setModalContatoVisivel(true)}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.textoBotaoRede}>
+              💡 Como pedir ajuda?
+            </Text>
+            <Text style={styles.setaRede}>›</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* RODAPÉ */}
+        <View style={styles.rodape}>
+          <Text style={styles.rodapeIcone}>💚</Text>
+          <Text style={styles.rodapeTexto}>
+            Pedir ajuda também é um ato de cuidado.
+          </Text>
+          <Text style={styles.rodapeSubtexto}>
+            AXON • Seu bem-estar importa
+          </Text>
+        </View>
+
+      </ScrollView>
+
+      {/* MODAL */}
       <Modal
-        animationType="slide"
+        animationType="fade"
         transparent={true}
         visible={modalContatoVisivel}
         onRequestClose={() => setModalContatoVisivel(false)}
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
-            <Text style={styles.modalTitulo}>🤝 Como pedir ajuda a um amigo?</Text>
+
+            <View style={styles.modalIconContainer}>
+              <Text style={styles.modalIcone}>🤝</Text>
+            </View>
+
+            <Text style={styles.modalTitulo}>
+              Como pedir ajuda?
+            </Text>
 
             <Text style={styles.modalTexto}>
-              Você não precisa explicar tudo o que está sentindo. Pode apenas enviar uma mensagem simples como:
+              Você não precisa explicar tudo o que está sentindo. Pode começar com uma mensagem simples:
             </Text>
 
             <View style={styles.caixaExemploMensagem}>
               <Text style={styles.textoExemplo}>
-                "Estou passando por um momento de ansiedade agora. Você pode conversar comigo por alguns minutos?"
+                "Estou passando por um momento difícil agora. Você pode conversar comigo por alguns minutos?"
               </Text>
             </View>
+
+            <Text style={styles.dicaModal}>
+              Escolha alguém em quem confia e fale no seu próprio ritmo.
+            </Text>
 
             <Pressable
               style={styles.botaoFecharModal}
               onPress={() => setModalContatoVisivel(false)}
             >
-              <Text style={styles.textoFecharModal}>Entendi</Text>
+              <Text style={styles.textoFecharModal}>
+                Entendi
+              </Text>
             </Pressable>
+
           </View>
         </View>
       </Modal>
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F4F8F6',
+  },
+
   scrollArea: {
     flex: 1,
-    backgroundColor: '#FAFAFA',
     width: '100%',
   },
 
   scrollConteudo: {
-    flexGrow: 1,
     padding: 20,
-    paddingBottom: 80,
+    paddingBottom: 45,
   },
 
   botaoVoltar: {
     alignSelf: 'flex-start',
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    backgroundColor: '#ECEFF1',
-    borderRadius: 8,
-    marginBottom: 16,
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 11,
+    paddingHorizontal: 16,
+    borderRadius: 14,
+    marginBottom: 25,
+    elevation: 2,
   },
 
   textoBotaoVoltar: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#37474F',
+    fontWeight: '700',
+    color: '#54776B',
+  },
+
+  cabecalho: {
+    marginBottom: 23,
+  },
+
+  etiqueta: {
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 2,
+    color: '#719F91',
+    marginBottom: 10,
   },
 
   titulo: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#2C3E50',
-    marginBottom: 6,
+    fontSize: 28,
+    fontWeight: '800',
+    color: '#354C46',
+    marginBottom: 10,
   },
 
   subtitulo: {
     fontSize: 14,
-    color: '#7F8C8D',
-    marginBottom: 16,
-    lineHeight: 20,
+    color: '#788A84',
+    lineHeight: 22,
   },
 
-  /* STYLES DO CARD CVV */
   cardCvv: {
-    backgroundColor: '#FFFDE7',
-    borderRadius: 16,
-    padding: 18,
-    marginBottom: 16,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 22,
+    padding: 19,
+    marginBottom: 18,
     borderWidth: 1,
-    borderColor: '#FFF59D',
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    borderColor: '#F2E7C9',
+    elevation: 4,
+    shadowColor: '#526D64',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.09,
+    shadowRadius: 7,
   },
 
-  headerCvv: {
-    marginBottom: 8,
+  topoCvv: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+
+  iconeCvv: {
+    width: 55,
+    height: 55,
+    borderRadius: 17,
+    backgroundColor: '#FFF4D9',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 13,
+  },
+
+  emojiCvv: {
+    fontSize: 28,
+  },
+
+  infoCvv: {
+    flex: 1,
   },
 
   tituloCvv: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#F57F17',
+    fontSize: 22,
+    fontWeight: '800',
+    color: '#8C7135',
   },
 
   subtituloCvv: {
     fontSize: 12,
-    color: '#FBC02D',
-    fontWeight: '600',
-    marginTop: 2,
+    color: '#A28D60',
+    marginTop: 3,
+  },
+
+  seloCvv: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#FFF4D9',
+    paddingVertical: 6,
+    paddingHorizontal: 11,
+    borderRadius: 20,
+    marginBottom: 12,
+  },
+
+  textoSeloCvv: {
+    fontSize: 11,
+    color: '#987B36',
+    fontWeight: '700',
   },
 
   descricaoCvv: {
     fontSize: 13,
-    color: '#555',
-    marginBottom: 14,
-    lineHeight: 18,
+    color: '#687A72',
+    lineHeight: 20,
+    marginBottom: 17,
   },
 
-  botoesCvvGrid: {
+  botoesCvv: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    gap: 10,
   },
 
   botaoLigarCvv: {
-    backgroundColor: '#FBC02D',
-    flex: 0.48,
-    paddingVertical: 12,
-    borderRadius: 10,
+    flex: 1,
+    backgroundColor: '#9BC6B8',
+    paddingVertical: 14,
+    borderRadius: 13,
     alignItems: 'center',
   },
 
   textoBotaoLigar: {
-    color: '#FFF',
-    fontWeight: 'bold',
+    color: '#FFFFFF',
     fontSize: 14,
+    fontWeight: '800',
   },
 
   botaoChatCvv: {
-    backgroundColor: '#FFF',
-    borderWidth: 1,
-    borderColor: '#FBC02D',
-    flex: 0.48,
-    paddingVertical: 12,
-    borderRadius: 10,
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
+    borderColor: '#9BC6B8',
+    paddingVertical: 14,
+    borderRadius: 13,
     alignItems: 'center',
   },
 
   textoBotaoChat: {
-    color: '#F57F17',
-    fontWeight: 'bold',
+    color: '#527C6D',
     fontSize: 14,
+    fontWeight: '800',
   },
 
-  /* CARD PADRÃO */
   card: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    padding: 17,
+    marginBottom: 15,
+    borderWidth: 1,
+    borderColor: '#E8EFEB',
+    elevation: 3,
+    shadowColor: '#526D64',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.07,
+    shadowRadius: 6,
+  },
+
+  cabecalhoCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 13,
+  },
+
+  iconeContainer: {
+    width: 52,
+    height: 52,
     borderRadius: 16,
-    padding: 18,
-    marginBottom: 16,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 4,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 13,
+  },
+
+  iconeCard: {
+    fontSize: 25,
+  },
+
+  infoCard: {
+    flex: 1,
   },
 
   cardTitulo: {
-    fontSize: 17,
-    fontWeight: 'bold',
-    color: '#2C3E50',
-    marginBottom: 6,
+    fontSize: 16,
+    fontWeight: '800',
+    color: '#40564F',
+    marginBottom: 4,
+  },
+
+  cardSubtitulo: {
+    fontSize: 12,
+    color: '#87958F',
   },
 
   cardDescricao: {
     fontSize: 13,
-    color: '#555',
-    marginBottom: 12,
-    lineHeight: 18,
+    color: '#687A72',
+    lineHeight: 20,
+    marginBottom: 13,
   },
 
   itemEmergencia: {
-    backgroundColor: '#FFFFFF',
-    padding: 12,
-    borderRadius: 10,
+    backgroundColor: '#FFF5F5',
+    borderRadius: 14,
+    padding: 14,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 9,
+    borderWidth: 1,
+    borderColor: '#F6E5E5',
+  },
+
+  infoEmergencia: {
+    flex: 1,
   },
 
   nomeEmergencia: {
-    fontSize: 13,
-    fontWeight: 'bold',
-    color: '#C62828',
+    fontSize: 14,
+    fontWeight: '800',
+    color: '#A84F4F',
+  },
+
+  descEmergencia: {
+    fontSize: 11,
+    color: '#8D7777',
+    marginTop: 4,
   },
 
   numeroEmergencia: {
-    fontSize: 12,
-    color: '#666',
-    marginTop: 2,
+    fontSize: 13,
+    color: '#C45E5E',
+    fontWeight: '800',
+    marginTop: 6,
   },
 
   iconeAcao: {
-    fontSize: 18,
+    fontSize: 23,
+    marginLeft: 10,
   },
 
   itemPlataforma: {
-    backgroundColor: '#FFFFFF',
-    padding: 12,
-    borderRadius: 10,
+    backgroundColor: '#F1F6FC',
+    padding: 15,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#E1EAF5',
+  },
+
+  infoPlataforma: {
+    flex: 1,
   },
 
   nomePlataforma: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#1565C0',
-    marginBottom: 4,
+    fontSize: 15,
+    fontWeight: '800',
+    color: '#496D91',
+    marginBottom: 7,
   },
 
   descPlataforma: {
     fontSize: 12,
-    color: '#555',
-    lineHeight: 16,
+    color: '#718397',
+    lineHeight: 19,
   },
 
-  bullet: {
-    fontSize: 13,
-    color: '#444',
+  linkPlataforma: {
+    fontSize: 12,
+    color: '#547C9F',
+    fontWeight: '800',
+    marginTop: 10,
+  },
+
+  infoSus: {
+    backgroundColor: '#F0F7F3',
+    padding: 14,
+    borderRadius: 13,
+    marginBottom: 9,
+  },
+
+  nomeSus: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: '#527C6D',
+    marginBottom: 5,
+  },
+
+  descSus: {
+    fontSize: 12,
+    color: '#718078',
     lineHeight: 19,
   },
 
   botaoRedePessoal: {
-    backgroundColor: '#FFFFFF',
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: 8,
-    alignSelf: 'flex-start',
+    backgroundColor: '#FFF4E8',
+    padding: 14,
+    borderRadius: 13,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
 
   textoBotaoRede: {
     fontSize: 13,
-    fontWeight: '600',
-    color: '#E65100',
+    fontWeight: '700',
+    color: '#9A7048',
   },
 
-  espacoFinal: {
-    height: 60,
-    width: '100%',
+  setaRede: {
+    fontSize: 24,
+    color: '#B58A5D',
   },
 
-  /* MODAL */
+  rodape: {
+    alignItems: 'center',
+    paddingVertical: 25,
+  },
+
+  rodapeIcone: {
+    fontSize: 27,
+    marginBottom: 8,
+  },
+
+  rodapeTexto: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#54776B',
+    textAlign: 'center',
+  },
+
+  rodapeSubtexto: {
+    fontSize: 11,
+    color: '#9AA9A2',
+    marginTop: 6,
+  },
+
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: 'rgba(35, 55, 47, 0.55)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
   },
 
   modalContent: {
-    backgroundColor: '#FFF',
-    borderRadius: 20,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 25,
     padding: 24,
     width: '100%',
     maxWidth: 450,
     alignItems: 'center',
-    elevation: 5,
+    elevation: 8,
+  },
+
+  modalIconContainer: {
+    width: 70,
+    height: 70,
+    borderRadius: 24,
+    backgroundColor: '#E3F1EB',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+
+  modalIcone: {
+    fontSize: 35,
   },
 
   modalTitulo: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#2C3E50',
-    marginBottom: 8,
+    fontSize: 22,
+    fontWeight: '800',
+    color: '#426B5C',
+    marginBottom: 10,
     textAlign: 'center',
   },
 
   modalTexto: {
     fontSize: 13,
-    color: '#555',
+    color: '#718078',
     textAlign: 'center',
-    marginBottom: 16,
-    lineHeight: 19,
+    marginBottom: 17,
+    lineHeight: 21,
   },
 
   caixaExemploMensagem: {
-    backgroundColor: '#F5F5F5',
-    padding: 14,
-    borderRadius: 10,
+    backgroundColor: '#EAF3EF',
+    padding: 17,
+    borderRadius: 15,
     borderLeftWidth: 4,
-    borderLeftColor: '#0288D1',
+    borderLeftColor: '#9BC6B8',
     width: '100%',
-    marginBottom: 20,
+    marginBottom: 13,
   },
 
   textoExemplo: {
     fontSize: 13,
-    color: '#333',
+    color: '#527064',
     fontStyle: 'italic',
+    lineHeight: 21,
+  },
+
+  dicaModal: {
+    fontSize: 12,
+    color: '#87958F',
+    textAlign: 'center',
     lineHeight: 18,
+    marginBottom: 19,
   },
 
   botaoFecharModal: {
-    backgroundColor: '#0288D1',
-    paddingVertical: 10,
+    backgroundColor: '#9BC6B8',
+    paddingVertical: 14,
     paddingHorizontal: 24,
-    borderRadius: 8,
+    borderRadius: 13,
+    width: '100%',
+    alignItems: 'center',
   },
 
   textoFecharModal: {
-    color: '#FFF',
-    fontSize: 14,
-    fontWeight: 'bold',
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '800',
   },
 });

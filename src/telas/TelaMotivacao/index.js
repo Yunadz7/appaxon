@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import {
   View,
@@ -10,28 +11,30 @@ import {
   Keyboard,
 } from 'react-native';
 
+const VERDE = '#9BC6B8';
+const VERDE_ESCURO = '#547F70';
+
 export default function TelaMotivacao({ navigation }) {
-  // Base de dados de frases categorizadas por estado emocional
   const bancoFrases = {
     ansioso: [
-      "A ansiedade é apenas um alarme falso do seu corpo. Você está em segurança agora.",
-      "Você não precisa controlar tudo neste exato segundo. Deixe o momento fluir.",
-      "O seu corpo sabe como voltar à calma. Confia no ritmo da sua respiração.",
+      'Você não precisa resolver tudo neste momento. Permita-se ir com calma.',
+      'Respire naturalmente e concentre sua atenção no que está ao seu alcance agora.',
+      'Um momento difícil não define o restante do seu dia.',
     ],
     cansado: [
-      "Não precisa carregar o mundo nas costas. Resolva apenas a tarefa que está à sua frente.",
-      "Fazer uma pausa não é perder tempo, é recarregar a sua energia.",
-      "Dizer 'não' a excessos é dizer 'sim' à sua saúde mental e física.",
+      'Você não precisa carregar tudo de uma vez. Respeite o seu ritmo.',
+      'Fazer uma pausa também é uma forma de cuidar de si.',
+      'Hoje, permita-se fazer o possível, sem exigir perfeição.',
     ],
     inseguro: [
-      "Você já superou 100% dos seus dias difíceis. Tem mais força do que imagina.",
-      "Erros e pausas não anulam o seu valor. Continue no seu próprio ritmo.",
-      "Trate-se hoje com o mesmo carinho e paciência que daria a um amigo querido.",
+      'Erros e pausas não diminuem o seu valor.',
+      'Você merece tratar a si mesmo com paciência e respeito.',
+      'Não precisa ter todas as respostas para continuar avançando.',
     ],
     foco: [
-      "Sinta os seus pés firmes no chão. Traga a sua mente de volta para o presente.",
-      "Um passo pequeno de cada vez constrói o seu caminho com clareza.",
-      "Sintonize a sua atenção no aqui e agora. O passado já foi, o futuro virá a seu tempo.",
+      'Traga sua atenção de volta para o momento presente.',
+      'Um pequeno passo de cada vez também é progresso.',
+      'Concentre-se no que você pode fazer agora.',
     ],
   };
 
@@ -39,26 +42,23 @@ export default function TelaMotivacao({ navigation }) {
   const [indiceFrase, setIndiceFrase] = useState(0);
   const [passosRespiracao, setPassosRespiracao] = useState(0);
 
-  // Estado para afirmação personalizada
   const [afirmacaoPessoal, setAfirmacaoPessoal] = useState('');
   const [afirmacaoSalva, setAfirmacaoSalva] = useState(null);
 
-  // Trocar de frase dentro da mesma categoria
   const proximaFrase = () => {
     const lista = bancoFrases[categoriaAtiva];
     const proximo = (indiceFrase + 1) % lista.length;
+
     setIndiceFrase(proximo);
     setPassosRespiracao(0);
   };
 
-  // Mudar categoria
   const trocarCategoria = (cat) => {
     setCategoriaAtiva(cat);
     setIndiceFrase(0);
     setPassosRespiracao(0);
   };
 
-  // Partilhar frase
   const partilhar = async () => {
     try {
       await Share.share({
@@ -71,7 +71,7 @@ export default function TelaMotivacao({ navigation }) {
 
   const salvarAfirmacao = () => {
     if (afirmacaoPessoal.trim() !== '') {
-      setAfirmacaoSalva(afirmacaoPessoal);
+      setAfirmacaoSalva(afirmacaoPessoal.trim());
       setAfirmacaoPessoal('');
       Keyboard.dismiss();
     }
@@ -79,339 +79,533 @@ export default function TelaMotivacao({ navigation }) {
 
   const fraseAtual = bancoFrases[categoriaAtiva][indiceFrase];
 
+  const categorias = [
+    { key: 'ansioso', label: '😰 Ansioso' },
+    { key: 'cansado', label: '😴 Cansado' },
+    { key: 'inseguro', label: '💙 Inseguro' },
+    { key: 'foco', label: '🧘 Foco' },
+  ];
+
+  const textosRespiracao = [
+    '🫁 Toque aqui para começar uma pausa de respiração',
+    '1. Inspire suavemente, sem forçar.',
+    '2. Solte o ar devagar, no seu próprio ritmo.',
+    '✨ Muito bem! Continue no seu ritmo.',
+  ];
+
   return (
-    <ScrollView
-      style={styles.scrollArea}
-      contentContainerStyle={styles.scrollConteudo}
-      showsVerticalScrollIndicator={true}
-      keyboardShouldPersistTaps="handled"
-    >
-      {/* BOTÃO VOLTAR */}
-      <TouchableOpacity
-        style={styles.botaoVoltar}
-        onPress={() => navigation.navigate('TelaNovidades')}
-        activeOpacity={0.7}
-      >
-        <Text style={styles.textoBotaoVoltar}>← Voltar para Informativos</Text>
-      </TouchableOpacity>
-
-      {/* CABEÇALHO */}
-      <Text style={styles.titulo}>✨ Lembretes & Afirmações</Text>
-      <Text style={styles.subtitulo}>
-        Escolha como está se sentindo para receber uma orientação rápida e criar a sua própria afirmação do dia.
-      </Text>
-
-      {/* SELETOR DE ESTADO EMOCIONAL */}
+    <View style={styles.container}>
       <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={styles.containerMoods}
+        style={styles.scrollArea}
+        contentContainerStyle={styles.scrollConteudo}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
       >
-        {[
-          { key: 'ansioso', label: '😰 Ansioso' },
-          { key: 'cansado', label: '🫨 Cansado' },
-          { key: 'inseguro', label: '💙 Inseguro' },
-          { key: 'foco', label: '🧘 Preciso de Foco' },
-        ].map((item) => (
-          <TouchableOpacity
-            key={item.key}
-            style={[
-              styles.chipMood,
-              categoriaAtiva === item.key && styles.chipMoodAtivo,
-            ]}
-            onPress={() => trocarCategoria(item.key)}
-            activeOpacity={0.8}
-          >
-            <Text
-              style={[
-                styles.textoChipMood,
-                categoriaAtiva === item.key && styles.textoChipMoodAtivo,
-              ]}
-            >
-              {item.label}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
-
-      {/* CARD PRINCIPAL DA FRASE */}
-      <View style={styles.cardFrase}>
-        <Text style={styles.simboloAspas}>“</Text>
-        <Text style={styles.textoFrasePrincipal}>{fraseAtual}</Text>
-
-        {/* EXERCÍCIO RÁPIDO DE RESPIRAÇÃO INCORPORADO */}
+        {/* BOTÃO VOLTAR */}
         <TouchableOpacity
-          style={styles.caixaRespiracao}
-          onPress={() => setPassosRespiracao((prev) => (prev < 3 ? prev + 1 : 0))}
-          activeOpacity={0.8}
+          style={styles.botaoVoltar}
+          onPress={() => navigation.navigate('TelaNovidades')}
+          activeOpacity={0.75}
         >
-          <Text style={styles.textoRespiracao}>
-            {passosRespiracao === 0 && '🫁 Toque aqui para 3 respirações guiadas'}
-            {passosRespiracao === 1 && '1. Inspire devagar pelo nariz... (Segure 3s)'}
-            {passosRespiracao === 2 && '2. Solte todo o ar pela boca suavemente...'}
-            {passosRespiracao === 3 && '✨ Muito bem! Sinta o seu corpo retornar ao ritmo.'}
+          <Text style={styles.setaVoltar}>‹</Text>
+          <Text style={styles.textoBotaoVoltar}>
+            Voltar para Informativos
           </Text>
         </TouchableOpacity>
 
-        {/* BOTÕES DE AÇÃO */}
-        <View style={styles.gridAcoes}>
-          <TouchableOpacity
-            style={styles.botaoAcaoSecundario}
-            onPress={partilhar}
-            activeOpacity={0.7}
-          >
-            <Text style={styles.textoAcaoSecundario}>📤 Partilhar</Text>
-          </TouchableOpacity>
+        {/* CABEÇALHO */}
+        <View style={styles.cabecalho}>
+          <View style={styles.iconeCabecalho}>
+            <Text style={styles.iconeCabecalhoTexto}>✦</Text>
+          </View>
 
+          <Text style={styles.titulo}>
+            Lembretes & Afirmações
+          </Text>
+
+          <Text style={styles.subtitulo}>
+            Escolha como está se sentindo e encontre uma mensagem
+            para acompanhar o seu dia.
+          </Text>
+        </View>
+
+        {/* ESTADO EMOCIONAL */}
+        <Text style={styles.tituloSecao}>
+          Como você está se sentindo?
+        </Text>
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.containerMoods}
+          contentContainerStyle={styles.conteudoMoods}
+        >
+          {categorias.map((item) => (
+            <TouchableOpacity
+              key={item.key}
+              style={[
+                styles.chipMood,
+                categoriaAtiva === item.key && styles.chipMoodAtivo,
+              ]}
+              onPress={() => trocarCategoria(item.key)}
+              activeOpacity={0.8}
+            >
+              <Text
+                style={[
+                  styles.textoChipMood,
+                  categoriaAtiva === item.key &&
+                    styles.textoChipMoodAtivo,
+                ]}
+              >
+                {item.label}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </ScrollView>
+
+        {/* FRASE PRINCIPAL */}
+        <View style={styles.cardFrase}>
+          <View style={styles.topoFrase}>
+            <View style={styles.iconeFrase}>
+              <Text style={styles.iconeFraseTexto}>♡</Text>
+            </View>
+
+            <Text style={styles.rotuloFrase}>
+              UMA MENSAGEM PARA VOCÊ
+            </Text>
+          </View>
+
+          <Text style={styles.simboloAspas}>“</Text>
+
+          <Text style={styles.textoFrasePrincipal}>
+            {fraseAtual}
+          </Text>
+
+          {/* RESPIRAÇÃO */}
           <TouchableOpacity
-            style={styles.botaoAcaoPrincipal}
-            onPress={proximaFrase}
+            style={styles.caixaRespiracao}
+            onPress={() =>
+              setPassosRespiracao((prev) =>
+                prev < 3 ? prev + 1 : 0
+              )
+            }
             activeOpacity={0.8}
           >
-            <Text style={styles.textoAcaoPrincipal}>Nova Frase 🎲</Text>
+            <Text style={styles.iconeRespiracao}>🫁</Text>
+
+            <Text style={styles.textoRespiracao}>
+              {textosRespiracao[passosRespiracao]}
+            </Text>
+
+            <Text style={styles.indicacaoRespiracao}>
+              Toque para avançar
+            </Text>
           </TouchableOpacity>
-        </View>
-      </View>
 
-      {/* SEÇÃO INTERATIVA: MINHA AFIRMAÇÃO PESSOAL */}
-      <View style={styles.cardAfirmacao}>
-        <Text style={styles.tituloAfirmacao}>✍️ Escreva o seu Lembrete Pessoal</Text>
-        <Text style={styles.descAfirmacao}>
-          O que você precisa dizer a si mesmo hoje?
-        </Text>
+          {/* AÇÕES */}
+          <View style={styles.gridAcoes}>
+            <TouchableOpacity
+              style={styles.botaoAcaoSecundario}
+              onPress={partilhar}
+              activeOpacity={0.75}
+            >
+              <Text style={styles.textoAcaoSecundario}>
+                ↗ Partilhar
+              </Text>
+            </TouchableOpacity>
 
-        <TextInput
-          style={styles.inputAfirmacao}
-          placeholder="Ex: Hoje vou fazer as coisas no meu tempo..."
-          placeholderTextColor="#90A4AE"
-          value={afirmacaoPessoal}
-          onChangeText={setAfirmacaoPessoal}
-        />
-
-        <TouchableOpacity
-          style={styles.botaoSalvarAfirmacao}
-          onPress={salvarAfirmacao}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.textoBotaoSalvar}>Guardar Afirmação</Text>
-        </TouchableOpacity>
-
-        {afirmacaoSalva && (
-          <View style={styles.caixaAfirmacaoSalva}>
-            <Text style={styles.tituloSalvo}>🌟 Sua Afirmação de Hoje:</Text>
-            <Text style={styles.textoSalvo}>"{afirmacaoSalva}"</Text>
+            <TouchableOpacity
+              style={styles.botaoAcaoPrincipal}
+              onPress={proximaFrase}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.textoAcaoPrincipal}>
+                Nova frase ✦
+              </Text>
+            </TouchableOpacity>
           </View>
-        )}
-      </View>
+        </View>
 
-      {/* DICA FISIOLÓGICA */}
-      <View style={styles.cardInfo}>
-        <Text style={styles.tituloInfo}>🧠 Por que isto ajuda?</Text>
-        <Text style={styles.textoInfo}>
-          Ler frases de acolhimento e escrever o seu próprio pensamento interrompe o ciclo de pensamentos automáticos no cérebro, reduzindo a liberação de cortisol e estabilizando a frequência cardíaca.
+        {/* AFIRMAÇÃO PESSOAL */}
+        <View style={styles.cardAfirmacao}>
+          <View style={styles.tituloComIcone}>
+            <View style={styles.iconeAfirmacao}>
+              <Text style={styles.iconeAfirmacaoTexto}>✎</Text>
+            </View>
+
+            <View style={{ flex: 1 }}>
+              <Text style={styles.tituloAfirmacao}>
+                Meu lembrete pessoal
+              </Text>
+              <Text style={styles.descAfirmacao}>
+                Escreva algo que gostaria de lembrar hoje.
+              </Text>
+            </View>
+          </View>
+
+          <TextInput
+            style={styles.inputAfirmacao}
+            placeholder="Ex: Vou respeitar meu próprio tempo..."
+            placeholderTextColor="#91A49A"
+            value={afirmacaoPessoal}
+            onChangeText={setAfirmacaoPessoal}
+            multiline
+            maxLength={250}
+          />
+
+          <TouchableOpacity
+            style={styles.botaoSalvarAfirmacao}
+            onPress={salvarAfirmacao}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.textoBotaoSalvar}>
+              Guardar afirmação
+            </Text>
+          </TouchableOpacity>
+
+          {afirmacaoSalva && (
+            <View style={styles.caixaAfirmacaoSalva}>
+              <Text style={styles.tituloSalvo}>
+                ✨ Sua afirmação
+              </Text>
+
+              <Text style={styles.textoSalvo}>
+                "{afirmacaoSalva}"
+              </Text>
+            </View>
+          )}
+        </View>
+
+        {/* INFORMAÇÃO */}
+        <View style={styles.cardInfo}>
+          <View style={styles.topoInfo}>
+            <Text style={styles.iconeInfo}>ⓘ</Text>
+            <Text style={styles.tituloInfo}>
+              Um momento de autocuidado
+            </Text>
+          </View>
+
+          <Text style={styles.textoInfo}>
+            Frases acolhedoras e pequenos momentos de reflexão
+            podem ajudar você a reconhecer seus sentimentos e
+            organizar seus pensamentos. Não existe uma maneira
+            única de se sentir bem: respeite seu próprio ritmo.
+          </Text>
+        </View>
+
+        <Text style={styles.rodape}>
+          AXON • Tecnologia e cuidado em um só lugar
         </Text>
-      </View>
-
-      <View style={styles.espacoFinal} />
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F5F9F7',
+  },
+
   scrollArea: {
     flex: 1,
-    backgroundColor: '#FAFAFA',
     width: '100%',
   },
 
   scrollConteudo: {
     flexGrow: 1,
     padding: 20,
-    paddingBottom: 80,
+    paddingBottom: 45,
   },
 
   botaoVoltar: {
+    flexDirection: 'row',
+    alignItems: 'center',
     alignSelf: 'flex-start',
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    backgroundColor: '#ECEFF1',
-    borderRadius: 8,
-    marginBottom: 16,
+    paddingVertical: 9,
+    paddingHorizontal: 15,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    marginBottom: 25,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.06,
+    shadowRadius: 3,
+  },
+
+  setaVoltar: {
+    fontSize: 25,
+    color: VERDE_ESCURO,
+    marginRight: 7,
+    lineHeight: 26,
   },
 
   textoBotaoVoltar: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '600',
-    color: '#37474F',
+    color: VERDE_ESCURO,
+  },
+
+  cabecalho: {
+    marginBottom: 25,
+  },
+
+  iconeCabecalho: {
+    width: 48,
+    height: 48,
+    borderRadius: 15,
+    backgroundColor: VERDE,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 14,
+  },
+
+  iconeCabecalhoTexto: {
+    fontSize: 27,
+    color: '#FFFFFF',
   },
 
   titulo: {
-    fontSize: 24,
+    fontSize: 25,
     fontWeight: 'bold',
-    color: '#2C3E50',
-    marginBottom: 6,
+    color: '#30483F',
+    marginBottom: 8,
   },
 
   subtitulo: {
     fontSize: 14,
-    color: '#7F8C8D',
-    marginBottom: 16,
-    lineHeight: 20,
+    color: '#788A82',
+    lineHeight: 21,
   },
 
-  /* CHIPS DE MOOD */
+  tituloSecao: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#344B42',
+    marginBottom: 12,
+  },
+
   containerMoods: {
-    flexDirection: 'row',
     marginBottom: 20,
+    flexGrow: 0,
+  },
+
+  conteudoMoods: {
+    paddingBottom: 3,
   },
 
   chipMood: {
     backgroundColor: '#FFFFFF',
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 20,
-    marginRight: 10,
+    paddingVertical: 11,
+    paddingHorizontal: 15,
+    borderRadius: 13,
+    marginRight: 9,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: '#E3ECE7',
   },
 
   chipMoodAtivo: {
-    backgroundColor: '#37474F',
-    borderColor: '#37474F',
+    backgroundColor: VERDE,
+    borderColor: VERDE,
   },
 
   textoChipMood: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '600',
-    color: '#555',
+    color: '#63766C',
   },
 
   textoChipMoodAtivo: {
     color: '#FFFFFF',
   },
 
-  /* CARD DA FRASE */
   cardFrase: {
     backgroundColor: '#FFFFFF',
     borderRadius: 20,
-    padding: 22,
-    marginBottom: 16,
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 6,
+    padding: 20,
+    marginBottom: 17,
     borderWidth: 1,
-    borderColor: '#ECEFF1',
+    borderColor: '#E8EFEB',
+    elevation: 3,
+    shadowColor: '#526D60',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.07,
+    shadowRadius: 6,
+  },
+
+  topoFrase: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+
+  iconeFrase: {
+    width: 35,
+    height: 35,
+    borderRadius: 11,
+    backgroundColor: '#EAF3EF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
+  },
+
+  iconeFraseTexto: {
+    fontSize: 22,
+    color: VERDE_ESCURO,
+  },
+
+  rotuloFrase: {
+    fontSize: 10,
+    fontWeight: 'bold',
+    color: VERDE_ESCURO,
+    letterSpacing: 0.8,
   },
 
   simboloAspas: {
-    fontSize: 42,
-    color: '#90A4AE',
+    fontSize: 43,
+    color: VERDE,
     fontWeight: 'bold',
-    lineHeight: 32,
-    marginBottom: 4,
+    lineHeight: 39,
   },
 
   textoFrasePrincipal: {
     fontSize: 17,
     fontWeight: '600',
-    color: '#263238',
-    lineHeight: 25,
-    marginBottom: 18,
+    color: '#344B42',
+    lineHeight: 26,
+    marginBottom: 20,
   },
 
   caixaRespiracao: {
-    backgroundColor: '#E8F5E9',
-    padding: 12,
-    borderRadius: 12,
+    backgroundColor: '#EDF5F1',
+    padding: 14,
+    borderRadius: 13,
     alignItems: 'center',
     marginBottom: 18,
     borderWidth: 1,
-    borderColor: '#C8E6C9',
+    borderColor: '#DCEAE3',
+  },
+
+  iconeRespiracao: {
+    fontSize: 23,
+    marginBottom: 6,
   },
 
   textoRespiracao: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: 'bold',
-    color: '#2E7D32',
+    color: VERDE_ESCURO,
     textAlign: 'center',
+    lineHeight: 19,
+  },
+
+  indicacaoRespiracao: {
+    fontSize: 10,
+    color: '#82958B',
+    marginTop: 6,
   },
 
   gridAcoes: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    gap: 10,
   },
 
   botaoAcaoSecundario: {
-    backgroundColor: '#F5F5F5',
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    borderRadius: 10,
-    flex: 0.45,
+    backgroundColor: '#F1F5F3',
+    paddingVertical: 13,
+    borderRadius: 11,
+    flex: 0.9,
     alignItems: 'center',
   },
 
   textoAcaoSecundario: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '600',
-    color: '#455A64',
+    color: '#526D60',
   },
 
   botaoAcaoPrincipal: {
-    backgroundColor: '#00897B',
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    borderRadius: 10,
-    flex: 0.5,
+    backgroundColor: VERDE,
+    paddingVertical: 13,
+    borderRadius: 11,
+    flex: 1.1,
     alignItems: 'center',
   },
 
   textoAcaoPrincipal: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: 'bold',
     color: '#FFFFFF',
   },
 
-  /* CARD AFIRMAÇÃO PESSOAL */
   cardAfirmacao: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    borderRadius: 18,
     padding: 18,
-    marginBottom: 16,
+    marginBottom: 17,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
+    borderColor: '#E8EFEB',
+    elevation: 2,
+    shadowColor: '#526D60',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+  },
+
+  tituloComIcone: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+
+  iconeAfirmacao: {
+    width: 42,
+    height: 42,
+    borderRadius: 13,
+    backgroundColor: '#EAF3EF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 11,
+  },
+
+  iconeAfirmacaoTexto: {
+    fontSize: 23,
+    color: VERDE_ESCURO,
   },
 
   tituloAfirmacao: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: 'bold',
-    color: '#2C3E50',
+    color: '#344B42',
     marginBottom: 4,
   },
 
   descAfirmacao: {
-    fontSize: 12,
-    color: '#78909C',
-    marginBottom: 12,
+    fontSize: 11,
+    color: '#84958C',
+    lineHeight: 16,
   },
 
   inputAfirmacao: {
-    backgroundColor: '#F5F7F8',
-    borderRadius: 10,
+    backgroundColor: '#F5F9F7',
+    borderRadius: 12,
     paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingVertical: 13,
     fontSize: 13,
-    color: '#333',
+    color: '#344B42',
     borderWidth: 1,
-    borderColor: '#CFD8DC',
-    marginBottom: 10,
+    borderColor: '#E0EBE5',
+    marginBottom: 12,
+    minHeight: 75,
+    textAlignVertical: 'top',
   },
 
   botaoSalvarAfirmacao: {
-    backgroundColor: '#5C6BC0',
-    paddingVertical: 10,
-    borderRadius: 8,
+    backgroundColor: VERDE,
+    paddingVertical: 13,
+    borderRadius: 11,
     alignItems: 'center',
   },
 
@@ -422,49 +616,64 @@ const styles = StyleSheet.create({
   },
 
   caixaAfirmacaoSalva: {
-    marginTop: 14,
-    backgroundColor: '#E8EAF6',
-    padding: 12,
-    borderRadius: 10,
+    marginTop: 15,
+    backgroundColor: '#EDF5F1',
+    padding: 14,
+    borderRadius: 12,
     borderLeftWidth: 4,
-    borderLeftColor: '#3F51B5',
+    borderLeftColor: VERDE,
   },
 
   tituloSalvo: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: '#1A237E',
-    marginBottom: 2,
+    color: VERDE_ESCURO,
+    marginBottom: 7,
   },
 
   textoSalvo: {
     fontSize: 13,
-    color: '#283593',
+    color: '#526D60',
     fontStyle: 'italic',
+    lineHeight: 20,
   },
 
-  /* CARD INFO */
   cardInfo: {
-    backgroundColor: '#EFEBE9',
-    borderRadius: 16,
-    padding: 16,
+    backgroundColor: '#EAF3EF',
+    borderRadius: 17,
+    padding: 17,
+    borderWidth: 1,
+    borderColor: '#DCEAE3',
+  },
+
+  topoInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 9,
+  },
+
+  iconeInfo: {
+    fontSize: 19,
+    color: VERDE_ESCURO,
+    marginRight: 8,
   },
 
   tituloInfo: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#4E342E',
-    marginBottom: 6,
+    color: '#3D5C4E',
   },
 
   textoInfo: {
-    fontSize: 13,
-    color: '#5D4037',
-    lineHeight: 18,
+    fontSize: 12,
+    color: '#61766B',
+    lineHeight: 20,
   },
 
-  espacoFinal: {
-    height: 60,
-    width: '100%',
+  rodape: {
+    textAlign: 'center',
+    color: '#A0B0A7',
+    fontSize: 11,
+    marginTop: 25,
   },
 });

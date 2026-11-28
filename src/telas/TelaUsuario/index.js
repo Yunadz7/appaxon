@@ -1,3 +1,4 @@
+
 import React from 'react';
 import {
   View,
@@ -6,33 +7,26 @@ import {
   Image,
   TouchableOpacity,
   ScrollView,
-  Alert,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 
-// ⚠️ Mude para o seu IP local (ex: '192.168.1.15' ou '10.0.2.2' para Emulador Android)
+const VERDE = '#9BC6B8';
+const VERDE_ESCURO = '#547F70';
+
 const IP_SERVIDOR = 'localhost';
 
 export default function TelaUsuario({ navigation }) {
 
-  // ⚡ FUNÇÃO DE LOGOUT COMPLETA
+  // LOGOUT
   const handleLogout = async () => {
     try {
-      // 1. Avisa o backend PHP para zerar o usuario_id da sessão ativa do sensor
-      await fetch(`http://localhost/axon/logout.php`);
-
-      // 2. Apaga as informações salvas no celular
-      await AsyncStorage.removeItem('usuario');
-
-      // 3. Redireciona o usuário de volta para a tela inicial / login
-      navigation.reset({
-        index: 0,
-        routes: [{ name: 'Principal' }], // Mude para 'TelaLogin' se a sua rota inicial for essa
-      });
+      await fetch(`http://${IP_SERVIDOR}/axon/logout.php`);
     } catch (error) {
-      // Caso não haja rede, força o redirecionamento localmente
+      console.log('Não foi possível comunicar com o servidor:', error);
+    } finally {
       await AsyncStorage.removeItem('usuario');
+
       navigation.reset({
         index: 0,
         routes: [{ name: 'Principal' }],
@@ -40,116 +34,232 @@ export default function TelaUsuario({ navigation }) {
     }
   };
 
+  // ABRIR MENU LATERAL
+  const abrirMenu = () => {
+    const drawerPai = navigation.getParent();
+
+    if (drawerPai && typeof drawerPai.openDrawer === 'function') {
+      drawerPai.openDrawer();
+    } else if (typeof navigation.openDrawer === 'function') {
+      navigation.openDrawer();
+    } else {
+      navigation.navigate('Tela1', { screen: 'TelaUsuario' });
+    }
+  };
+
   return (
     <View style={styles.container}>
 
-      {/* BOTÃO MENU (DRAWER) */}
-      <TouchableOpacity
-        style={styles.botaoMenu}
-        onPress={() => {
-          const drawerPai = navigation.getParent();
-
-          if (drawerPai && typeof drawerPai.openDrawer === 'function') {
-            drawerPai.openDrawer();
-          } else {
-            navigation.navigate('Tela1', { screen: 'TelaUsuario' });
-
-            setTimeout(() => {
-              navigation.openDrawer();
-            }, 50);
-          }
-        }}
-      >
-        <Text style={styles.textoMenu}>☰</Text>
-      </TouchableOpacity>
-
-      {/* HEADER */}
+      {/* CABEÇALHO */}
       <View style={styles.header}>
-        <Ionicons name="settings-outline" size={24} color="#333" />
+        <TouchableOpacity
+          style={styles.botaoMenu}
+          onPress={abrirMenu}
+          activeOpacity={0.75}
+        >
+          <Ionicons
+            name="menu"
+            size={27}
+            color={VERDE_ESCURO}
+          />
+        </TouchableOpacity>
+
+        <Text style={styles.headerTitulo}>
+          Minha Conta
+        </Text>
+
+        <View style={styles.espacoHeader} />
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollConteudo}
+      >
 
-        {/* AVATAR */}
-        <View style={styles.avatarBox}>
-          <Image
-            source={{ uri: 'https://i.pravatar.cc/200' }}
-            style={styles.avatar}
-          />
+        {/* PERFIL */}
+        <View style={styles.perfilContainer}>
+          <View style={styles.avatarBox}>
+            <Image
+              source={{ uri: 'https://i.pravatar.cc/200' }}
+              style={styles.avatar}
+            />
+
+            <View style={styles.statusAvatar}>
+              <Ionicons
+                name="checkmark"
+                size={13}
+                color="#FFFFFF"
+              />
+            </View>
+          </View>
+
+          <Text style={styles.nomePerfil}>
+            Meu Perfil
+          </Text>
+
+          <Text style={styles.subtituloPerfil}>
+            Gerencie suas informações e acompanhe seu bem-estar.
+          </Text>
         </View>
 
-        {/* CARD BEM-ESTAR */}
+        {/* BEM-ESTAR */}
+        <Text style={styles.tituloSecao}>
+          Meu acompanhamento
+        </Text>
+
         <TouchableOpacity
-          activeOpacity={0.8}
-          style={styles.card}
+          activeOpacity={0.85}
+          style={styles.cardBemEstar}
           onPress={() => navigation.navigate('TelaBemEstar')}
         >
-          <Text style={styles.cardTitle}>Meu Bem-estar semanal</Text>
+          <View style={styles.cardBemEstarTopo}>
+            <View style={styles.iconeBemEstar}>
+              <Ionicons
+                name="heart-outline"
+                size={24}
+                color={VERDE_ESCURO}
+              />
+            </View>
+
+            <View style={styles.textosBemEstar}>
+              <Text style={styles.cardTitle}>
+                Meu Bem-estar semanal
+              </Text>
+
+              <Text style={styles.cardDescricao}>
+                Acompanhe seus registros emocionais.
+              </Text>
+            </View>
+
+            <Ionicons
+              name="chevron-forward"
+              size={21}
+              color="#91A49A"
+            />
+          </View>
+
+          <View style={styles.divisor} />
 
           <View style={styles.moods}>
-            <Text>😊</Text>
-            <Text>😐</Text>
-            <Text>😢</Text>
-            <Text>😃</Text>
+            <View style={styles.moodItem}>
+              <Text style={styles.moodEmoji}>😊</Text>
+              <Text style={styles.moodLegenda}>Bem</Text>
+            </View>
+
+            <View style={styles.moodItem}>
+              <Text style={styles.moodEmoji}>😐</Text>
+              <Text style={styles.moodLegenda}>Neutro</Text>
+            </View>
+
+            <View style={styles.moodItem}>
+              <Text style={styles.moodEmoji}>😢</Text>
+              <Text style={styles.moodLegenda}>Triste</Text>
+            </View>
+
+            <View style={styles.moodItem}>
+              <Text style={styles.moodEmoji}>😃</Text>
+              <Text style={styles.moodLegenda}>Ótimo</Text>
+            </View>
           </View>
         </TouchableOpacity>
 
-        {/* MENU */}
+        {/* OPÇÕES */}
+        <Text style={styles.tituloSecao}>
+          Configurações e suporte
+        </Text>
+
         <View style={styles.menuCard}>
 
           <MenuItem
             icon="phone-portrait-outline"
             text="Dispositivo"
+            descricao="Informações sobre seu dispositivo AXON"
             onPress={() => navigation.navigate('TelaDispositivo')}
           />
+
+          <View style={styles.divisorMenu} />
 
           <MenuItem
             icon="call-outline"
             text="Contato"
+            descricao="Entre em contato conosco"
             onPress={() => navigation.navigate('TelaContato')}
           />
+
+          <View style={styles.divisorMenu} />
 
           <MenuItem
             icon="help-circle-outline"
             text="Ajuda"
+            descricao="Encontre orientações e suporte"
             onPress={() => navigation.navigate('TelaAjuda')}
           />
 
-          {/* BOTÃO SAIR COM A AÇÃO INTEGRADAS */}
-          <MenuItem
-            icon="log-out-outline"
-            text="Sair"
-            danger
-            onPress={handleLogout}
+        </View>
+
+        {/* SAIR */}
+        <TouchableOpacity
+          style={styles.botaoSair}
+          onPress={handleLogout}
+          activeOpacity={0.8}
+        >
+          <Ionicons
+            name="log-out-outline"
+            size={21}
+            color="#D66B6B"
           />
 
-        </View>
+          <Text style={styles.textoSair}>
+            Sair da conta
+          </Text>
+
+          <Ionicons
+            name="chevron-forward"
+            size={19}
+            color="#D66B6B"
+          />
+        </TouchableOpacity>
+
+        <Text style={styles.rodape}>
+          AXON • Tecnologia e cuidado em um só lugar
+        </Text>
 
       </ScrollView>
     </View>
   );
 }
 
-/* MENU ITEM */
-function MenuItem({ icon, text, danger, onPress }) {
+/* ITEM DO MENU */
+function MenuItem({ icon, text, descricao, onPress }) {
   return (
-    <TouchableOpacity style={styles.menuItem} onPress={onPress}>
+    <TouchableOpacity
+      style={styles.menuItem}
+      onPress={onPress}
+      activeOpacity={0.75}
+    >
+      <View style={styles.menuIconBox}>
+        <Ionicons
+          name={icon}
+          size={22}
+          color={VERDE_ESCURO}
+        />
+      </View>
+
+      <View style={styles.menuInformacoes}>
+        <Text style={styles.menuText}>
+          {text}
+        </Text>
+
+        <Text style={styles.menuDescricao}>
+          {descricao}
+        </Text>
+      </View>
+
       <Ionicons
-        name={icon}
-        size={22}
-        color={danger ? 'red' : '#333'}
+        name="chevron-forward"
+        size={20}
+        color="#A3B2AA"
       />
-
-      <Text
-        style={[
-          styles.menuText,
-          danger && { color: 'red' },
-        ]}
-      >
-        {text}
-      </Text>
-
-      <Ionicons name="chevron-forward" size={20} color="#aaa" />
     </TouchableOpacity>
   );
 }
@@ -157,63 +267,148 @@ function MenuItem({ icon, text, danger, onPress }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F6FF',
-    paddingTop: 50,
-  },
-
-  botaoMenu: {
-    position: 'absolute',
-    top: 55,
-    left: 20,
-    width: 45,
-    height: 45,
-    borderRadius: 12,
-
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 999,
-    elevation: 5,
-  },
-
-  textoMenu: {
-    fontSize: 28,
-    color: '#555',
-    marginTop: -2,
+    backgroundColor: '#F5F9F7',
+    paddingTop: 45,
   },
 
   header: {
     flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
+    paddingVertical: 12,
+    marginBottom: 5,
+  },
+
+  botaoMenu: {
+    width: 43,
+    height: 43,
+    borderRadius: 13,
+    backgroundColor: '#E8F2ED',
     alignItems: 'center',
-    marginBottom: 10,
-    marginLeft: 350,
+    justifyContent: 'center',
+  },
+
+  headerTitulo: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#344B42',
+  },
+
+  espacoHeader: {
+    width: 43,
+  },
+
+  scrollConteudo: {
+    paddingHorizontal: 20,
+    paddingBottom: 40,
+  },
+
+  perfilContainer: {
+    alignItems: 'center',
+    marginTop: 15,
+    marginBottom: 28,
   },
 
   avatarBox: {
-    alignItems: 'center',
-    marginVertical: 15,
+    position: 'relative',
+    marginBottom: 13,
   },
 
   avatar: {
-    width: 110,
-    height: 110,
-    borderRadius: 55,
+    width: 105,
+    height: 105,
+    borderRadius: 53,
+    borderWidth: 4,
+    borderColor: VERDE,
+    backgroundColor: '#EAF3EF',
   },
 
-  card: {
-    backgroundColor: '#fff',
-    marginHorizontal: 15,
-    borderRadius: 15,
-    padding: 15,
-    marginBottom: 12,
+  statusAvatar: {
+    position: 'absolute',
+    right: 2,
+    bottom: 3,
+    width: 25,
+    height: 25,
+    borderRadius: 13,
+    backgroundColor: '#70A58C',
+    borderWidth: 3,
+    borderColor: '#F5F9F7',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  nomePerfil: {
+    fontSize: 21,
+    fontWeight: 'bold',
+    color: '#344B42',
+    marginBottom: 6,
+  },
+
+  subtituloPerfil: {
+    fontSize: 12,
+    color: '#82938A',
+    textAlign: 'center',
+    lineHeight: 19,
+    paddingHorizontal: 15,
+  },
+
+  tituloSecao: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#344B42',
+    marginBottom: 13,
+  },
+
+  cardBemEstar: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    padding: 17,
+    marginBottom: 25,
+    borderWidth: 1,
+    borderColor: '#E5EEE8',
     elevation: 2,
+    shadowColor: '#526D60',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 5,
+  },
+
+  cardBemEstarTopo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  iconeBemEstar: {
+    width: 44,
+    height: 44,
+    borderRadius: 13,
+    backgroundColor: '#EAF3EF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 11,
+  },
+
+  textosBemEstar: {
+    flex: 1,
   },
 
   cardTitle: {
+    fontSize: 14,
     fontWeight: 'bold',
-    marginBottom: 10,
-    fontSize: 16,
+    color: '#344B42',
+    marginBottom: 4,
+  },
+
+  cardDescricao: {
+    fontSize: 11,
+    color: '#87968E',
+  },
+
+  divisor: {
+    height: 1,
+    backgroundColor: '#EDF1EE',
+    marginVertical: 16,
   },
 
   moods: {
@@ -221,24 +416,96 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
   },
 
+  moodItem: {
+    alignItems: 'center',
+  },
+
+  moodEmoji: {
+    fontSize: 24,
+    marginBottom: 5,
+  },
+
+  moodLegenda: {
+    fontSize: 10,
+    color: '#82938A',
+  },
+
   menuCard: {
-    backgroundColor: '#fff',
-    marginHorizontal: 15,
-    borderRadius: 15,
-    paddingVertical: 5,
-    marginBottom: 30,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    paddingHorizontal: 15,
+    paddingVertical: 4,
+    marginBottom: 17,
+    borderWidth: 1,
+    borderColor: '#E8EFEB',
+    elevation: 2,
+    shadowColor: '#526D60',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
   },
 
   menuItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 15,
-    justifyContent: 'space-between',
+    paddingVertical: 15,
+  },
+
+  menuIconBox: {
+    width: 42,
+    height: 42,
+    borderRadius: 12,
+    backgroundColor: '#EAF3EF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+
+  menuInformacoes: {
+    flex: 1,
   },
 
   menuText: {
-    flex: 1,
-    marginLeft: 10,
     fontSize: 14,
+    fontWeight: '600',
+    color: '#40564A',
+    marginBottom: 4,
+  },
+
+  menuDescricao: {
+    fontSize: 11,
+    color: '#91A198',
+  },
+
+  divisorMenu: {
+    height: 1,
+    backgroundColor: '#EDF1EE',
+    marginLeft: 54,
+  },
+
+  botaoSair: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFF7F6',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#F5E4E1',
+    padding: 15,
+    marginBottom: 20,
+  },
+
+  textoSair: {
+    flex: 1,
+    marginLeft: 12,
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: '#D66B6B',
+  },
+
+  rodape: {
+    textAlign: 'center',
+    color: '#A0B0A7',
+    fontSize: 11,
+    marginTop: 10,
   },
 });
