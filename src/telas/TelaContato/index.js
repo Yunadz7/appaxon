@@ -1,3 +1,4 @@
+
 import React, { useState, useCallback } from 'react';
 import {
   View,
@@ -20,7 +21,6 @@ export default function TelaContato({ navigation }) {
 
   const buscarContatos = async () => {
     try {
-      // Cria o FormData caso queira enviar algum parâmetro futuro
       const form = new FormData();
 
       const response = await fetch(API_URL, {
@@ -38,14 +38,13 @@ export default function TelaContato({ navigation }) {
         setContatos([]);
       }
     } catch (error) {
-      console.error('Erro ao buscar do localhost:', error);
+      console.error('Erro ao buscar contatos:', error);
     } finally {
       setCarregando(false);
       setAtualizando(false);
     }
   };
 
-  // Puxa do banco sempre que abre a tela
   useFocusEffect(
     useCallback(() => {
       setCarregando(true);
@@ -58,53 +57,161 @@ export default function TelaContato({ navigation }) {
     buscarContatos();
   };
 
-  // CONTAINER DE CADA CONTATO
   const renderContato = ({ item }) => (
-    <View style={styles.cardContainer}>
-      <View style={styles.avatarBox}>
-        <Ionicons name="person-circle-outline" size={44} color="#007AFF" />
+    <View style={styles.card}>
+      <View style={styles.avatar}>
+        <Ionicons
+          name="person-outline"
+          size={25}
+          color="#547F70"
+        />
       </View>
+
       <View style={styles.infoBox}>
-        <Text style={styles.nomeText}>{item.nome_contato}</Text>
-        <Text style={styles.numeroText}>{item.numero}</Text>
+        <Text style={styles.nomeText}>
+          {item.nome_contato || 'Contato sem nome'}
+        </Text>
+
+        <View style={styles.numeroContainer}>
+          <Ionicons
+            name="call-outline"
+            size={14}
+            color="#8A9A91"
+          />
+          <Text style={styles.numeroText}>
+            {item.numero || 'Número não informado'}
+          </Text>
+        </View>
       </View>
-      <Ionicons name="call-outline" size={24} color="#34C759" />
+
+      <View style={styles.statusIcon}>
+        <Ionicons
+          name="checkmark-circle"
+          size={21}
+          color="#7EAA95"
+        />
+      </View>
     </View>
   );
 
   return (
     <View style={styles.container}>
-      {/* HEADER */}
+
+      {/* CABEÇALHO */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Ionicons name="arrow-back" size={24} color="#333" />
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => navigation.goBack()}
+        >
+          <Ionicons name="arrow-back" size={22} color="#547F70" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Contatos Cadastrados</Text>
-        <View style={{ width: 24 }} />
+
+        <Text style={styles.headerTitle}>Contatos</Text>
+
+        <View style={styles.headerSpace} />
       </View>
 
-      {/* LISTA EM CONTAINERS */}
+      {/* INTRODUÇÃO */}
+      <View style={styles.intro}>
+        <View style={styles.introIcon}>
+          <Ionicons name="people-outline" size={28} color="#547F70" />
+        </View>
+
+        <Text style={styles.title}>Rede de contatos</Text>
+
+        <Text style={styles.subtitle}>
+          Confira os contatos cadastrados para sua rede de apoio.
+        </Text>
+      </View>
+
+      {/* CONTADOR */}
+      <View style={styles.sectionHeader}>
+        <View>
+          <Text style={styles.sectionTitle}>Seus contatos</Text>
+          <Text style={styles.sectionSubtitle}>
+            Pessoas cadastradas no sistema
+          </Text>
+        </View>
+
+        {!carregando && (
+          <View style={styles.counter}>
+            <Text style={styles.counterText}>
+              {contatos.length}
+            </Text>
+          </View>
+        )}
+      </View>
+
+      {/* LISTA */}
       {carregando ? (
         <View style={styles.loadingBox}>
-          <ActivityIndicator size="large" color="#007AFF" />
+          <ActivityIndicator size="large" color="#547F70" />
+          <Text style={styles.loadingText}>
+            Carregando contatos...
+          </Text>
         </View>
       ) : (
         <FlatList
           data={contatos}
-          keyExtractor={(item, index) => index.toString()}
+          keyExtractor={(item, index) =>
+            item.id_contato?.toString() || index.toString()
+          }
           renderItem={renderContato}
-          contentContainerStyle={styles.listContainer}
+          contentContainerStyle={[
+            styles.listContainer,
+            contatos.length === 0 && styles.emptyList,
+          ]}
+          showsVerticalScrollIndicator={false}
           refreshControl={
-            <RefreshControl refreshing={atualizando} onRefresh={aoAtualizar} />
+            <RefreshControl
+              refreshing={atualizando}
+              onRefresh={aoAtualizar}
+              colors={['#547F70']}
+              tintColor="#547F70"
+            />
           }
           ListEmptyComponent={
             <View style={styles.emptyBox}>
-              <Ionicons name="people-outline" size={50} color="#ccc" />
-              <Text style={styles.emptyText}>Nenhum contato encontrado no banco.</Text>
+              <View style={styles.emptyIcon}>
+                <Ionicons
+                  name="people-outline"
+                  size={38}
+                  color="#8BAF9E"
+                />
+              </View>
+
+              <Text style={styles.emptyTitle}>
+                Nenhum contato encontrado
+              </Text>
+
+              <Text style={styles.emptyText}>
+                Os contatos cadastrados aparecerão aqui.
+              </Text>
+
+              <TouchableOpacity
+                style={styles.refreshButton}
+                onPress={aoAtualizar}
+              >
+                <Ionicons name="refresh-outline" size={17} color="#547F70" />
+                <Text style={styles.refreshButtonText}>Atualizar lista</Text>
+              </TouchableOpacity>
             </View>
           }
         />
       )}
+
+      {/* RODAPÉ */}
+      <View style={styles.footer}>
+        <Ionicons
+          name="shield-checkmark-outline"
+          size={17}
+          color="#547F70"
+        />
+        <Text style={styles.footerText}>
+          Sua rede de apoio é importante.
+        </Text>
+      </View>
+
     </View>
   );
 }
@@ -112,67 +219,231 @@ export default function TelaContato({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F6FF',
-    paddingTop: 50,
+    backgroundColor: '#F3F7F5',
+    paddingTop: 45,
   },
+
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    marginBottom: 20,
+    paddingHorizontal: 22,
+    marginBottom: 25,
   },
+
+  backButton: {
+    width: 43,
+    height: 43,
+    borderRadius: 14,
+    backgroundColor: '#E4F0EB',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
   headerTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333',
+    fontSize: 19,
+    fontWeight: '800',
+    color: '#29483D',
   },
+
+  headerSpace: {
+    width: 43,
+  },
+
+  intro: {
+    paddingHorizontal: 24,
+    marginBottom: 28,
+  },
+
+  introIcon: {
+    width: 54,
+    height: 54,
+    borderRadius: 17,
+    backgroundColor: '#E1EEE8',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 15,
+  },
+
+  title: {
+    fontSize: 27,
+    fontWeight: '800',
+    color: '#29483D',
+  },
+
+  subtitle: {
+    fontSize: 14,
+    color: '#82928A',
+    marginTop: 7,
+    lineHeight: 21,
+  },
+
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 23,
+    marginBottom: 15,
+  },
+
+  sectionTitle: {
+    fontSize: 17,
+    fontWeight: '800',
+    color: '#344B40',
+  },
+
+  sectionSubtitle: {
+    fontSize: 12,
+    color: '#97A59D',
+    marginTop: 4,
+  },
+
+  counter: {
+    minWidth: 35,
+    height: 35,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+    backgroundColor: '#DCEBE3',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  counterText: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: '#547F70',
+  },
+
   listContainer: {
-    paddingHorizontal: 15,
+    paddingHorizontal: 20,
     paddingBottom: 20,
   },
-  /* CONTAINER INDIVIDUAL DOS CONTATOS */
-  cardContainer: {
+
+  card: {
     backgroundColor: '#FFFFFF',
     flexDirection: 'row',
     alignItems: 'center',
     padding: 16,
-    borderRadius: 14,
+    borderRadius: 19,
     marginBottom: 12,
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
+    elevation: 2,
+    shadowColor: '#547F70',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.07,
+    shadowRadius: 7,
   },
-  avatarBox: {
-    marginRight: 12,
+
+  avatar: {
+    width: 50,
+    height: 50,
+    borderRadius: 16,
+    backgroundColor: '#EAF3EF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 14,
   },
+
   infoBox: {
     flex: 1,
   },
+
   nomeText: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
+    fontSize: 15,
+    fontWeight: '800',
+    color: '#344B40',
   },
+
+  numeroContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 7,
+  },
+
   numeroText: {
-    fontSize: 14,
-    color: '#666',
-    marginTop: 2,
+    fontSize: 13,
+    color: '#89978F',
   },
+
+  statusIcon: {
+    marginLeft: 8,
+  },
+
   loadingBox: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
+
+  loadingText: {
+    marginTop: 12,
+    fontSize: 13,
+    color: '#82928A',
+  },
+
+  emptyList: {
+    flexGrow: 1,
+    justifyContent: 'center',
+  },
+
   emptyBox: {
     alignItems: 'center',
-    marginTop: 50,
+    paddingHorizontal: 25,
+    paddingVertical: 30,
   },
+
+  emptyIcon: {
+    width: 80,
+    height: 80,
+    borderRadius: 25,
+    backgroundColor: '#E4F0EB',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 18,
+  },
+
+  emptyTitle: {
+    fontSize: 17,
+    fontWeight: '800',
+    color: '#344B40',
+    textAlign: 'center',
+  },
+
   emptyText: {
-    marginTop: 10,
-    color: '#aaa',
-    fontSize: 16,
+    fontSize: 13,
+    color: '#94A199',
+    textAlign: 'center',
+    marginTop: 8,
+    lineHeight: 20,
+  },
+
+  refreshButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    backgroundColor: '#E4F0EB',
+    paddingHorizontal: 17,
+    paddingVertical: 11,
+    borderRadius: 12,
+    marginTop: 20,
+  },
+
+  refreshButtonText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#547F70',
+  },
+
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+    paddingVertical: 16,
+  },
+
+  footerText: {
+    fontSize: 11,
+    color: '#89978F',
   },
 });

@@ -1,3 +1,4 @@
+
 import React from 'react';
 import {
   View,
@@ -6,7 +7,6 @@ import {
   TouchableOpacity,
   ScrollView,
   SafeAreaView,
-  Dimensions,
   Platform,
   StatusBar,
 } from 'react-native';
@@ -20,7 +20,8 @@ import {
 
 import { useNavigation } from '@react-navigation/native';
 
-const { height: SCREEN_HEIGHT } = Dimensions.get('window');
+const VERDE = '#9BC6B8';
+const VERDE_ESCURO = '#547F70';
 
 export default function TelaDispositivo() {
   const navigation = useNavigation();
@@ -29,7 +30,7 @@ export default function TelaDispositivo() {
   React.useEffect(() => {
     const carregar = async () => {
       try {
-        const data = await AsyncStorage.getItem("dispositivo");
+        const data = await AsyncStorage.getItem('dispositivo');
 
         if (data) {
           setDispositivo(JSON.parse(data));
@@ -42,15 +43,19 @@ export default function TelaDispositivo() {
       }
     };
 
-    const unsubscribe = navigation.addListener("focus", carregar);
+    const unsubscribe = navigation.addListener('focus', carregar);
     carregar();
 
     return unsubscribe;
   }, [navigation]);
 
   const desconectar = async () => {
-    await AsyncStorage.removeItem("dispositivo");
-    setDispositivo(null);
+    try {
+      await AsyncStorage.removeItem('dispositivo');
+      setDispositivo(null);
+    } catch (err) {
+      console.log(err);
+    }
   };
 
   return (
@@ -58,97 +63,198 @@ export default function TelaDispositivo() {
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={true}
+        showsVerticalScrollIndicator={false}
       >
         <View style={styles.content}>
 
           {/* HEADER */}
           <View style={styles.header}>
-            <TouchableOpacity onPress={() => navigation.navigate('TelaUsuario')}>
-              <Ionicons name="arrow-back" size={24} color="#4B3FAF" />
+            <TouchableOpacity
+              style={styles.backButton}
+              onPress={() => navigation.navigate('TelaUsuario')}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="arrow-back" size={23} color={VERDE_ESCURO} />
             </TouchableOpacity>
 
             <Text style={styles.headerTitle}>
-              Conectar Dispositivo
+              Meu dispositivo
             </Text>
 
-            <Ionicons name="information-circle-outline" size={24} color="#8B6DFF" />
+            <View style={styles.headerIcon}>
+              <Ionicons
+                name="watch-outline"
+                size={23}
+                color={VERDE_ESCURO}
+              />
+            </View>
           </View>
 
-          {/* TEXTO */}
-          <Text style={styles.subtitle}>
-            Conecte seu relógio para acompanhar seus dados em tempo real.
-          </Text>
+          {/* INTRODUÇÃO */}
+          <View style={styles.intro}>
+            <Text style={styles.title}>
+              Conecte seu relógio
+            </Text>
+
+            <Text style={styles.subtitle}>
+              Acompanhe as informações do seu dispositivo e consulte suas leituras.
+            </Text>
+          </View>
 
           {/* CARD PRINCIPAL */}
           <View style={styles.mainCard}>
 
+            {/* ÍCONE DO RELÓGIO */}
             <View style={styles.watchSection}>
               <View style={styles.watchCircle}>
                 <MaterialCommunityIcons
                   name="watch-variant"
-                  size={90}
-                  color="#B69CFF"
+                  size={85}
+                  color={VERDE_ESCURO}
+                />
+              </View>
+
+              <View
+                style={[
+                  styles.statusBox,
+                  dispositivo ? styles.connected : styles.disconnected,
+                ]}
+              >
+                <View
+                  style={[
+                    styles.statusDot,
+                    dispositivo
+                      ? styles.connectedDot
+                      : styles.disconnectedDot,
+                  ]}
                 />
 
-                {/* STATUS (QUADRADO COLORIDO) */}
-                <View style={styles.statusBox(!!dispositivo)}>
-                  <Text style={styles.statusText}>
-                    {dispositivo
-                      ? `Conectado: ${dispositivo.nome}`
-                      : 'Desconectado'}
-                  </Text>
-                </View>
+                <Text style={styles.statusText}>
+                  {dispositivo
+                    ? `Conectado: ${dispositivo.nome || 'Dispositivo'}`
+                    : 'Desconectado'}
+                </Text>
               </View>
             </View>
 
-            {/* BENEFÍCIOS E BOTÕES */}
-            <View style={styles.benefitsSection}>
+            <View style={styles.divider} />
 
+            {/* BENEFÍCIOS */}
+            <View style={styles.benefitsSection}>
               <Text style={styles.benefitsTitle}>
-                Benefícios de conectar o relógio
+                Benefícios da conexão
               </Text>
 
-              <Text style={styles.benefit}>✔ Monitoramento de humor</Text>
-              <Text style={styles.benefit}>✔ Estresse em tempo real</Text>
-              <Text style={styles.benefit}>✔ Lembretes de autocuidado</Text>
+              <Text style={styles.benefitsDescription}>
+                Com seu relógio conectado, você poderá acompanhar:
+              </Text>
 
-              {/* 📊 BOTÃO NAVEGANDO PARA A TELA SENSOR */}
-              {dispositivo && (
-                <TouchableOpacity
-                  style={styles.sensorDataButton}
-                  onPress={() => navigation.navigate('TelaSensor')}
-                  activeOpacity={0.8}
-                >
-                  <Ionicons name="pulse-outline" size={20} color="#8B6DFF" />
-                  <Text style={styles.sensorDataButtonText}>
-                    Ver Leitura 
-                  </Text>
-                </TouchableOpacity>
-              )}
-
-              {/* BOTÃO PARA CONECTAR NOVO DISPOSITIVO */}
-              <TouchableOpacity
-                style={styles.connectButton}
-                onPress={() => navigation.navigate('TelaConexao')}
-                activeOpacity={0.8}
-              >
-                <Text style={styles.connectButtonText}>
-                  {dispositivo ? 'Trocar de dispositivo' : 'Conectar novo dispositivo'}
+              <View style={styles.benefitItem}>
+                <View style={styles.benefitIcon}>
+                  <Ionicons name="happy-outline" size={21} color={VERDE_ESCURO} />
+                </View>
+                <Text style={styles.benefitText}>
+                  Monitoramento de humor
                 </Text>
-              </TouchableOpacity>
+              </View>
 
-              {/* BOTÃO DE DESCONECTAR */}
-              {dispositivo && (
-                <TouchableOpacity onPress={desconectar} activeOpacity={0.7}>
-                  <Text style={styles.disconnectText}>
-                    Desconectar dispositivo
-                  </Text>
-                </TouchableOpacity>
-              )}
+              <View style={styles.benefitItem}>
+                <View style={styles.benefitIcon}>
+                  <Ionicons name="pulse-outline" size={21} color={VERDE_ESCURO} />
+                </View>
+                <Text style={styles.benefitText}>
+                  Acompanhamento de sinais do dispositivo
+                </Text>
+              </View>
 
+              <View style={styles.benefitItem}>
+                <View style={styles.benefitIcon}>
+                  <Ionicons name="notifications-outline" size={21} color={VERDE_ESCURO} />
+                </View>
+                <Text style={styles.benefitText}>
+                  Lembretes de autocuidado
+                </Text>
+              </View>
             </View>
 
+            {/* VER LEITURAS */}
+            {dispositivo && (
+              <TouchableOpacity
+                style={styles.sensorDataButton}
+                onPress={() => navigation.navigate('TelaSensor')}
+                activeOpacity={0.8}
+              >
+                <Ionicons name="analytics-outline" size={21} color={VERDE_ESCURO} />
+
+                <Text style={styles.sensorDataButtonText}>
+                  Ver leituras do dispositivo
+                </Text>
+
+                <Ionicons
+                  name="chevron-forward"
+                  size={20}
+                  color={VERDE_ESCURO}
+                />
+              </TouchableOpacity>
+            )}
+
+            {/* CONECTAR / TROCAR */}
+            <TouchableOpacity
+              style={styles.connectButton}
+              onPress={() => navigation.navigate('TelaConexao')}
+              activeOpacity={0.8}
+            >
+              <Ionicons
+                name={dispositivo ? 'swap-horizontal' : 'bluetooth-outline'}
+                size={21}
+                color="#FFFFFF"
+              />
+
+              <Text style={styles.connectButtonText}>
+                {dispositivo
+                  ? 'Trocar de dispositivo'
+                  : 'Conectar novo dispositivo'}
+              </Text>
+            </TouchableOpacity>
+
+            {/* DESCONECTAR */}
+            {dispositivo && (
+              <TouchableOpacity
+                style={styles.disconnectButton}
+                onPress={desconectar}
+                activeOpacity={0.7}
+              >
+                <Ionicons
+                  name="unlink-outline"
+                  size={18}
+                  color="#D45F5F"
+                />
+
+                <Text style={styles.disconnectText}>
+                  Desconectar dispositivo
+                </Text>
+              </TouchableOpacity>
+            )}
+
+          </View>
+
+          {/* INFORMAÇÃO */}
+          <View style={styles.infoCard}>
+            <Ionicons
+              name="information-circle-outline"
+              size={23}
+              color={VERDE_ESCURO}
+            />
+
+            <View style={styles.infoTextContainer}>
+              <Text style={styles.infoTitle}>
+                Sobre a conexão
+              </Text>
+
+              <Text style={styles.infoDescription}>
+                Mantenha seu dispositivo conectado para consultar as informações disponíveis no aplicativo.
+              </Text>
+            </View>
           </View>
 
         </View>
@@ -160,9 +266,7 @@ export default function TelaDispositivo() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    height: SCREEN_HEIGHT,
-    maxHeight: SCREEN_HEIGHT,
-    backgroundColor: '#F7F7FB',
+    backgroundColor: '#F4F8F6',
     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
 
@@ -172,7 +276,7 @@ const styles = StyleSheet.create({
 
   scrollContent: {
     flexGrow: 1,
-    paddingBottom: 40,
+    paddingBottom: 35,
   },
 
   content: {
@@ -181,116 +285,244 @@ const styles = StyleSheet.create({
 
   header: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 20,
     alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 28,
+  },
+
+  backButton: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    backgroundColor: '#E5F0EC',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 
   headerTitle: {
-    fontSize: 18,
+    fontSize: 19,
     fontWeight: 'bold',
-    color: '#333',
+    color: '#303C37',
+  },
+
+  headerIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    backgroundColor: '#E5F0EC',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  intro: {
+    marginBottom: 24,
+  },
+
+  title: {
+    fontSize: 25,
+    fontWeight: 'bold',
+    color: '#303C37',
+    textAlign: 'center',
+    marginBottom: 9,
   },
 
   subtitle: {
-    fontSize: 15,
-    color: '#666',
+    fontSize: 14,
+    color: '#78847F',
     textAlign: 'center',
-    marginBottom: 25,
+    lineHeight: 21,
+    paddingHorizontal: 8,
   },
 
   mainCard: {
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    padding: 20,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 24,
+    padding: 22,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 10,
+    elevation: 3,
   },
 
   watchSection: {
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 22,
+    paddingTop: 8,
   },
 
   watchCircle: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    backgroundColor: '#F0EBFF',
+    width: 145,
+    height: 145,
+    borderRadius: 73,
+    backgroundColor: '#EAF3EF',
     alignItems: 'center',
     justifyContent: 'center',
-    position: 'relative',
+    borderWidth: 5,
+    borderColor: '#D7E9E1',
   },
 
-  statusBox: (conectado) => ({
-    position: 'absolute',
-    bottom: -12,
-    backgroundColor: conectado ? '#4CAF50' : '#FF4D4D',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 6,
-    minWidth: 120,
+  statusBox: {
+    flexDirection: 'row',
     alignItems: 'center',
-  }),
+    justifyContent: 'center',
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: 20,
+    marginTop: 15,
+  },
+
+  connected: {
+    backgroundColor: '#E5F4EA',
+  },
+
+  disconnected: {
+    backgroundColor: '#FCECEC',
+  },
+
+  statusDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    marginRight: 7,
+  },
+
+  connectedDot: {
+    backgroundColor: '#399B60',
+  },
+
+  disconnectedDot: {
+    backgroundColor: '#D85C5C',
+  },
 
   statusText: {
-    color: '#fff',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: 'bold',
-    textAlign: 'center',
+    color: '#48534E',
+  },
+
+  divider: {
+    height: 1,
+    backgroundColor: '#EDF1EF',
+    marginBottom: 23,
   },
 
   benefitsSection: {
-    marginTop: 10,
+    marginBottom: 10,
   },
 
   benefitsTitle: {
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
-    marginBottom: 15,
+    color: '#303C37',
+    marginBottom: 7,
   },
 
-  benefit: {
-    color: '#555',
-    marginBottom: 8,
+  benefitsDescription: {
+    fontSize: 13,
+    color: '#87918C',
+    marginBottom: 17,
+    lineHeight: 19,
+  },
+
+  benefitItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 13,
+  },
+
+  benefitIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: '#EAF3EF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+
+  benefitText: {
+    flex: 1,
+    fontSize: 14,
+    color: '#56615B',
   },
 
   sensorDataButton: {
-    backgroundColor: '#F0EBFF',
+    backgroundColor: '#EAF3EF',
     borderWidth: 1,
-    borderColor: '#8B6DFF',
+    borderColor: VERDE,
     flexDirection: 'row',
-    justifyContent: 'center',
     alignItems: 'center',
-    padding: 14,
-    borderRadius: 12,
-    marginTop: 20,
-  },
-
-  sensorDataButtonText: {
-    color: '#8B6DFF',
-    fontWeight: 'bold',
-    marginLeft: 8,
-    fontSize: 14,
-  },
-
-  connectButton: {
-    backgroundColor: '#8B6DFF',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: 'space-between',
     padding: 15,
-    borderRadius: 12,
+    borderRadius: 14,
     marginTop: 12,
   },
 
-  connectButtonText: {
-    color: '#fff',
+  sensorDataButtonText: {
+    color: VERDE_ESCURO,
     fontWeight: 'bold',
+    fontSize: 14,
+    flex: 1,
+    marginLeft: 10,
+  },
+
+  connectButton: {
+    backgroundColor: VERDE,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 16,
+    borderRadius: 14,
+    marginTop: 15,
+    gap: 9,
+  },
+
+  connectButtonText: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+    fontSize: 14,
+  },
+
+  disconnectButton: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 19,
+    padding: 8,
+    gap: 7,
   },
 
   disconnectText: {
-    color: '#FF4D4D',
-    textAlign: 'center',
-    marginTop: 15,
+    color: '#D45F5F',
     fontWeight: '600',
+    fontSize: 13,
+  },
+
+  infoCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    backgroundColor: '#EAF3EF',
+    borderRadius: 17,
+    padding: 17,
+    marginTop: 20,
+    gap: 12,
+  },
+
+  infoTextContainer: {
+    flex: 1,
+  },
+
+  infoTitle: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: VERDE_ESCURO,
+    marginBottom: 5,
+  },
+
+  infoDescription: {
+    fontSize: 12,
+    color: '#66756E',
+    lineHeight: 18,
   },
 });
