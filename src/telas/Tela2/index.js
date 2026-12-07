@@ -17,7 +17,7 @@ export default function Tela2({ navigation }) {
   const [cpf, setCpf] = useState('');
   const [senha, setSenha] = useState('');
 
-  // 🔥 LOGIN COM BANCO
+  
   const login = async () => {
 
     if (!cpf || !senha) {

@@ -30,9 +30,8 @@ export default function TelaConsulta({ navigation }) {
   const [horaSelecionada, setHoraSelecionada] = useState('');
   const [carregando, setCarregando] = useState(false);
 
-  // ========================================
-  // ESCOLHER ESPECIALIDADE
-  // ========================================
+  
+
 
   const handleEspecialidadeChange = (itemValue) => {
 
@@ -45,9 +44,7 @@ export default function TelaConsulta({ navigation }) {
     }
   };
 
-  // ========================================
-  // BUSCAR MÉDICOS
-  // ========================================
+
 
   const carregarMedicos = async (especialidadeEscolhida) => {
 
@@ -109,9 +106,6 @@ export default function TelaConsulta({ navigation }) {
     }
   };
 
-  // ========================================
-  // AGENDAR CONSULTA
-  // ========================================
 
   const marcarConsulta = async () => {
 
@@ -233,9 +227,6 @@ export default function TelaConsulta({ navigation }) {
     }
   };
 
-  // ========================================
-  // TELA
-  // ========================================
 
   return (
 
@@ -521,9 +512,7 @@ export default function TelaConsulta({ navigation }) {
   );
 }
 
-// ========================================
-// ESTILOS
-// ========================================
+
 
 const styles = StyleSheet.create({
 

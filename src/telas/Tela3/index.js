@@ -7,7 +7,6 @@ export default function Tela3({ navigation }) {
   const [cpf, setCpf] = useState('');
   const [senha, setSenha] = useState('');
   const [maiorIdade, setMaiorIdade] = useState(false);
-//TELA INATIVAAAAAAAAAAAAA
   //TELA cadastro para maior de idade
   const verificarIdade = () => {
 

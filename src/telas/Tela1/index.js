@@ -13,9 +13,6 @@ import {
 
 import { useFocusEffect } from '@react-navigation/native';
 
-// ========================================
-// URL DA API
-// ========================================
 
 const API_URL = 'http://localhost/axon_api';
 
@@ -27,18 +24,13 @@ export default function Tela1({ navigation }) {
   // Consultas do usuário logado
   const [consultas, setConsultas] = useState([]);
 
-  // ========================================
-  // CARREGAR DADOS INICIAIS
-  // ========================================
 
   useEffect(() => {
     carregarUsuario();
     carregarAtividades();
   }, []);
 
-  // ========================================
-  // CARREGAR CONSULTAS
-  // ========================================
+
 
   const carregarConsultas = async () => {
 
@@ -131,9 +123,7 @@ export default function Tela1({ navigation }) {
     }
   };
 
-  // ========================================
-  // ATUALIZAR AO VOLTAR PARA TELA1
-  // ========================================
+
 
   useFocusEffect(
     useCallback(() => {
@@ -143,9 +133,7 @@ export default function Tela1({ navigation }) {
     }, [])
   );
 
-  // ========================================
-  // CARREGAR ATIVIDADES
-  // ========================================
+
 
   const carregarAtividades = async () => {
 
@@ -174,9 +162,7 @@ export default function Tela1({ navigation }) {
     }
   };
 
-  // ========================================
-  // CARREGAR USUÁRIO
-  // ========================================
+
 
   const carregarUsuario = async () => {
 
@@ -208,9 +194,6 @@ export default function Tela1({ navigation }) {
     }
   };
 
-  // ========================================
-  // ATIVIDADES PENDENTES
-  // ========================================
 
   const pendentes =
     atividades.filter(
@@ -220,9 +203,6 @@ export default function Tela1({ navigation }) {
         item.concluida === undefined
     );
 
-  // ========================================
-  // TELA
-  // ========================================
 
   return (
 
@@ -236,9 +216,7 @@ export default function Tela1({ navigation }) {
         showsVerticalScrollIndicator={false}
       >
 
-        {/* ==================================
-            MENU
-        ================================== */}
+
 
         <TouchableOpacity
           style={styles.botaoMenu}
@@ -254,9 +232,6 @@ export default function Tela1({ navigation }) {
         </TouchableOpacity>
 
 
-        {/* ==================================
-            LOGO
-        ================================== */}
 
         <Image
           source={require('../../../assets/logo.png')}
@@ -264,18 +239,12 @@ export default function Tela1({ navigation }) {
         />
 
 
-        {/* ==================================
-            SAUDAÇÃO
-        ================================== */}
 
         <Text style={styles.textoBomDia}>
           Olá, {nome}
         </Text>
 
 
-        {/* ==================================
-            CARDS FIXOS
-        ================================== */}
 
         <View style={styles.linhaCards}>
 
@@ -349,22 +318,14 @@ export default function Tela1({ navigation }) {
         </View>
 
 
-        {/* ==================================
-            SUGESTÕES
-        ================================== */}
+
 
         <Text style={styles.tituloSugestao}>
           Sugestões →
         </Text>
 
 
-        {/* ==================================
-            CONSULTAS
-        ================================== */}
 
-        {/* ==================================
-    CONSULTAS
-================================== */}
 
 {consultas.length > 0 && (
 
@@ -417,9 +378,6 @@ export default function Tela1({ navigation }) {
 
 )}
 
-        {/* ==================================
-            ATIVIDADES PENDENTES
-        ================================== */}
 
         {pendentes.length === 0 ? (
 
@@ -468,7 +426,7 @@ export default function Tela1({ navigation }) {
 
         )}
 
-        {/* Espaço no final */}
+     
 
         <View
           style={{
@@ -483,9 +441,6 @@ export default function Tela1({ navigation }) {
 }
 
 
-// ========================================
-// ESTILOS
-// ========================================
 
 const styles = StyleSheet.create({
 
@@ -496,9 +451,7 @@ const styles = StyleSheet.create({
   },
 
 
-  // ========================================
-  // MENU
-  // ========================================
+
 
   botaoMenu: {
     marginTop: 20,
@@ -524,9 +477,7 @@ const styles = StyleSheet.create({
   },
 
 
-  // ========================================
-  // LOGO
-  // ========================================
+
 
   logo: {
     width: 370,
@@ -539,9 +490,6 @@ const styles = StyleSheet.create({
   },
 
 
-  // ========================================
-  // SAUDAÇÃO
-  // ========================================
 
   textoBomDia: {
     fontSize: 24,
@@ -555,9 +503,6 @@ const styles = StyleSheet.create({
   },
 
 
-  // ========================================
-  // CARDS FIXOS
-  // ========================================
 
   linhaCards: {
     flexDirection: 'row',
@@ -634,9 +579,7 @@ const styles = StyleSheet.create({
   },
 
 
-  // ========================================
-  // SUGESTÕES
-  // ========================================
+
 
   tituloSugestao: {
     fontSize: 16,
@@ -649,10 +592,6 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
 
-
-  // ========================================
-  // CARD DA CONSULTA
-  // ========================================
 
   cardConsulta: {
     width: 330,
@@ -746,10 +685,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 
-
-  // ========================================
-  // ATIVIDADES
-  // ========================================
 
   nenhumaAtividade: {
     textAlign: 'center',

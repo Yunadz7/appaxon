@@ -128,7 +128,7 @@ export default function TelaNovidades({ navigation }) {
           activeOpacity={0.8}
         >
           <Text style={styles.textoBotao}>
-            ← Voltar para Home
+            ← Voltar
           </Text>
         </TouchableOpacity>
 
